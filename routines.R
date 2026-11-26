@@ -246,9 +246,10 @@ hypsupp = function(formula, data, family, vars=NA, softrank=TRUE, mixtevalue=FAL
   res = hypsupp[,-which(colnames(hypsupp)%in%c('mle.llik','marg.llik','modname'))] 
   if (logpvalue) res$anov.pvalue = exp(res$anov.logpvalue)
   
-  supp.time = data.frame(softrank = time.softrank, uni.mixt= time.mixt, 
-                         bf=time.bf, calib=time.calib)
-  
+  supp.time = data.frame(softrank = ifelse(softrank,time.softrank,NA), 
+                         uni.mixt= ifelse(mixtevalue,time.mixt,NA), 
+                         bf=ifelse(BF,time.bf,NA), 
+                         calib=ifelse(p.to.e,time.calib,NA))
   return(list(stats = res, all.res = hypsupp, glm.full=glm.fitfull, time = supp.time))
 }
 

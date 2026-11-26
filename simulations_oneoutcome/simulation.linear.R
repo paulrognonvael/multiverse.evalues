@@ -5,13 +5,14 @@ source('routines.R')
 set.seed(35)
 
 
+# simulation parameter
 p.sim=10
 beta = c(0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.5, 0.75, 1)
-
 cov = matrix(rep(0.5,p.sim*p.sim), ncol=p.sim)
 diag(cov) = rep(1,p.sim)
+nb.sim = 1000
 
-nb.sim = 2
+# initialize storage objects
 summary.mixt.res = data.frame()
 summary.soft.res = data.frame()
 summary.bf.res = data.frame()
@@ -22,9 +23,11 @@ summary.calib3.res = data.frame()
 summary.calib4.res = data.frame()
 summary.time.res = data.frame()
 
-for(n.sim in c(100, 250, 500, 750, 1000, 1500, 2000, 2500, 5000, 10000
-               )){
+for(n.sim in c(100, 500, 1000, 2000, 5000, 10000)){
+  t0<- Sys.time()
   cat('\n------- n =',n.sim,'--------\n')
+  
+  # initialize storage objects for each sample size
   softrankevalues.res= data.frame()
   mixtevalues.res= data.frame()
   bf.res = data.frame()
@@ -37,14 +40,15 @@ for(n.sim in c(100, 250, 500, 750, 1000, 1500, 2000, 2500, 5000, 10000
   
   for(i in 1:nb.sim){
     cat('\n------------- simulation',i,'--------------\n')
+    
+    # simulate data
     x =rmvnorm(n.sim, mean=rep(0,p.sim), cov)
-    x = x %*% diag(1/sqrt(diag(t(x) %*% x)/n.sim))
+    x = scale(x) 
     if(p.sim<=26){
       colnames(x) = LETTERS[1:p.sim]
     }else{
       colnames(x) = sprintf('X%s',1:p.sim)
     }
-    # simulate data
     y = x %*% beta + rnorm(n.sim,sd=1)
     datareg = data.frame(y=y)
     datareg = cbind(datareg, x)
@@ -57,6 +61,7 @@ for(n.sim in c(100, 250, 500, 750, 1000, 1500, 2000, 2500, 5000, 10000
     tt = hypsupp(formula=my.formula, data=datareg, family='normal', 
                  softrank=TRUE, mixtevalue=TRUE, BF=TRUE, p.to.e = TRUE)
     supp.stats = tt$stats
+    
     # store universal mixture evalues
     mixtevalues.df = matrix(ncol=length(supp.stats$var))
     colnames(mixtevalues.df) = supp.stats$var
@@ -108,6 +113,8 @@ for(n.sim in c(100, 250, 500, 750, 1000, 1500, 2000, 2500, 5000, 10000
     # store e-value computation time 
     time.res = rbind(time.res,tt$time)
   }
+  
+  # Saving output for each sample size
   softrankevalues.res$sim = as.numeric(rownames(softrankevalues.res))
   softrankevalues.res$n = rep(n.sim, nrow(softrankevalues.res))
   write.csv(softrankevalues.res,paste0('simulations_oneoutcome/linreg/logsoftevalues.sim.n',n.sim,'.csv'),row.names = FALSE)
@@ -161,8 +168,11 @@ for(n.sim in c(100, 250, 500, 750, 1000, 1500, 2000, 2500, 5000, 10000
   write.csv(time.res,paste0('simulations_oneoutcome/linreg/time.sim.n',n.sim,'.csv'),row.names = FALSE)
   summary.sim.time = as.matrix(t(colMeans(time.res)))
   summary.time.res = rbind(summary.time.res, summary.sim.time)
+  t1<- Sys.time()
+  cat(t1-t0,'to run simulations')
 }
 
+# Saving global output
 write.csv(summary.mixt.res,paste0('simulations_oneoutcome/linreg/summaries.logmixt.sim.csv'),row.names = FALSE)
 write.csv(summary.soft.res,paste0('simulations_oneoutcome/linreg/summaries.logsoft.sim.csv'),row.names = FALSE)
 write.csv(summary.bf.res,paste0('simulations_oneoutcome/linreg/summaries.logbf.sim.csv'),row.names = FALSE)
@@ -191,5 +201,3 @@ summary.all.res=rbind(summary.mixt.res,
                       summary.calib3.res,
                       summary.calib4.res)
 write.csv(summary.all.res,'simulations_oneoutcome/linreg/summaries.all.csv',row.names = FALSE)
-
-
