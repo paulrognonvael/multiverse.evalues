@@ -114,7 +114,7 @@
 \author*[2,3]{\fnm{David} \sur{Rossell}}\email{david.rossell@upf.edu}
 %\equalcont{These authors contributed equally to this work.}
 
-\affil*[1]{\orgdiv{Department of Economics and Business}, \orgname{Bocconi University}, \orgaddress{\street{Via Roberto Sarfatti, 25}, \city{Milano}, \postcode{20136}, \country{Italy}}}
+\affil*[1]{\orgdiv{BIDSA}, \orgname{Bocconi University}, \orgaddress{\street{Via Roberto Sarfatti, 25}, \city{Milano}, \postcode{20136}, \country{Italy}}}
 
 \affil*[2]{\orgdiv{Department of Economics and Business}, \orgname{Universitat Pompeu Fabra}, \orgaddress{\street{Ram\'on Trias Fargas 25}, \city{Barcelona}, \postcode{08005}, \country{Spain}}}
 
@@ -616,8 +616,24 @@ Figure~\ref{fig:simlinreg} reports analogous results for linear regression, reve
 Further, there were no type I errors in our linear regression simulations for $n\in\{100, 500, 1500, 2000\}$ and $\alpha \in \{0.01,0.05\}$. In summary, out of the assessed e-variables, we recommend the mixture calibrator $E^{c1}$ % to test the null hypotheses in \eqref{eq:test}, 
 as it accrues stronger evidence for truly alternative hypotheses. % while appropriately controlling type I error. 
 We remark that such e-values are only properly calibrated when the assumed model is correct (or approximately so), otherwise permutation-based soft-rank e-variables may be preferable for being more robust to model misspecification.
+{\color{green}
+\begin{table}[ht]
+\caption{Median computing time in seconds, over the 1,000 repetitions, to obtain the 10 e-values corresponding to the 10 coefficients $\beta_i$, $i=1,\ldots,10$ in linear and logistic regression.}\label{tabtimereg}%
+\begin{tabular}{c|ccc|ccc}
+\hline
+n    & \multicolumn{3}{c|}{linear} & \multicolumn{3}{c}{logistic} \\ \hline
+     & $E^{um}$ & $E^{sr}$ & $E^{c1}$, $E^{c2}$ & $E^{um}$ & $E^{sr}$ & $E^{c1}$, $E^{c2}$  \\
+100  & 0.004 & 2.399 & 0.002 & 0.046 & 12.036 & 0.029\\
+500  & 0.004 & 2.667 & 0.003 & 0.062 & 20.167 & 0.038\\ 
+1000 & 0.005 & 2.999 & 0.003 & 0.083 & 31.439 & 0.047\\
+2000 & 0.007 & 3.916 & 0.004 & 0.112 & 50.225 & 0.067\\
+5000 & 0.011 & 6.354 & 0.007 & 0.203 & 111.91 & 0.129\\
+10000 & 0.016 & 9.437 & 0.009 & 0.372 & 190.630 & 0.241\\ \hline
+\end{tabular}
+\end{table}
 
-
+In Table~\ref{tabtimereg}, we report the median computing time, over the 1,000 repetitions, to obtain the 10 e-values corresponding to the 10 coefficients $\beta_i$, $i=1,\ldots,10$, in the linear and logistic regression models. We report a single measure for $E^{c1}$ and $E^{c2}$ because they were computed together from the same p-value. Median computing times are short for the universal mixture e-variable $E^{um}$ and the calibrated e-variables $E^{c1}$ and $E^{c2}$: they are consistently below 1 second across all sample sizes in both linear and logistic regression. The median computing times are much longer for the soft rank e-variable, reaching more than 3 minutes in logistic regression with 10,000 samples.
+}
 \color{blue}
 
 \subsection{Multiverse analysis simulation}

@@ -162,7 +162,7 @@ To illustrate this, we added a new Section 5.2 analyzing the teenager data. Ther
 
     \item \textbf{Comment:} Type I error assessment (as in Table 1) is based on 100 repetitions, which gives a Monte Carlo standard error of roughly 0.02 at $\alpha = 0.05$. At least 1000 repetitions are needed for the type I error rows.
     
-    \reply We increased the number of repetitions in Table 1 (Section 4.1) to 1,000 as requested, obtaining similar results. \david{Paul, can we do the 1000 repetitions?}
+    \reply We increased the number of repetitions in Table 1 (Section 4.1) to 1,000 as requested, obtaining similar results.
 For the new multiverse simulations study in Section 4.2 we also used 1,000 repetitions.
 
     \vspace{0.5cm}
@@ -347,7 +347,7 @@ To address this issue, in our new simulation study in Section 5.2 (which we adde
 
     \item \textbf{Comment:} In Table 1, the Type I error is exactly 0 for many sample sizes at both the 1\% and 5\% levels across multiple e-variables. Could the authors dedicate a sentence to discussing whether these e-variables are too conservative in finite samples, and how that impacts the false negative rate? Or is this an effect of the number of Monte Carlo iterations?
 
-    \reply We had previously used 100 simulations, which we now increased to 1,000 (both for Table 1 in Section 5.1 and in the new simulation study in Section 5.2). Nevertheless, e-variables indeed tend to be quite conservative. Intuitively, this is hardly surprising given their anytime-valid inference guarantees: if one can peek at the data at any moment in time, then one must be more conservative to preserve the overall type I error. We added a comment along these lines when discussing the results in Table 1.
+    \reply We had previously used 100 simulations, which we now increased to 1,000 (both for Table 1 in Section 4.1 and in the new simulation study in Section 5.2). Nevertheless, e-variables indeed tend to be quite conservative. Intuitively, this is hardly surprising given their anytime-valid inference guarantees: if one can peek at the data at any moment in time, then one must be more conservative to preserve the overall type I error. We added a comment along these lines when discussing the results in Table 1.
 
 In the new simulations of Section 5.2, we compare the statistical power of e-variable based procedures with Benjamini-Yekutieli P-value adjustment, and we also discuss related theoretical considerations in Section 3. In our experiments, BY has slightly higher power overall in moderately-sized multiverses with smaller sample sizes, and slightly lower power for larger multiverses with larger sample sizes, but altogether the differences are fairly minor.
 
@@ -356,8 +356,8 @@ In the new simulations of Section 5.2, we compare the statistical power of e-var
 
     \item \textbf{Comment:} Please report (general) computing times to give the reader an idea of the different computational costs, which are previously mentioned.
 
-    \reply \david{Paul, can we please add the average time required to obtain each of the 4 e-values (either the average across the 1,000 simulations, or across say 10-20 iterations).}
-
+    \reply{\color{green} We reported in Table 2 in Section 4.1 the median computing time, over the 1,000 repetitions, to obtain the 10 e-values corresponding to the 10 regression coefficients $\beta_i$, $i=1,\ldots,10$, in linear and logistic regression. Median computing times are short for the universal mixture and calibrated e-variables: they are consistently below 1 second across all sample sizes in both linear and logistic regression. The median computing times are much longer the soft rank e-variable, reaching more than 3 minutes in logistic regression with 10,000 samples.
+}
 
 \end{enumerate}
 
@@ -374,7 +374,7 @@ In the new simulations of Section 5.2, we compare the statistical power of e-var
 
     \item \textbf{Comment:} Were there any missing values in the data set? If so, how were they handled?
 
-    \reply Thank you for pointing this out. There indeed are missing values in the data. Our analysis focuses only on complete observations, and therefore our findings should be interpreted as being conditional on this completely observed population. We added a remark to the paper and a new Table 2 showing the number of observations and of complete observations for each outcome. We also explained that the missings were mostly due to missings in the control covariates,
+    \reply Thank you for pointing this out. There indeed are missing values in the data. Our analysis focuses only on complete observations, and therefore our findings should be interpreted as being conditional on this completely observed population. We added a remark to the paper and a new Table 3 showing the number of observations and of complete observations for each outcome. We also explained that the missings were mostly due to missings in the control covariates,
 and added a note that one could consider several strategies to handle the missing data and view them as a data analytic choice within the multiverse analysis, and that while interesting such comparisons are beyond our scope.
 
 
