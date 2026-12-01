@@ -171,9 +171,10 @@ For the new multiverse simulations study in Section 4.2 we also used 1,000 repet
     
     \reply \david{Clarify ATE nomenclature and add a note that we do not mean treatment effects in a causal inference sense (unless the usual assumptions for causal inference are met).}
 
-Thank you for pointing this out. We did not mean to use the term treatment effect in a causal sense, but rather as a measure of conditional treatment-outcome association,
+Thank you for pointing this out. We did not mean to use the term treatment effect in a causal sense, but rather as a measure of conditional treatment-outcome association.
 We added a remark to Section 2 where we introduce the term to clarify this issue, and also that usually ATEs are not defined in terms of average log-odds ratios.
-For completeness, we also briefly explained what are the usual assumptions that would allow identifying causal effects from a regression equation.
+We then outlined an alternative (and more usual, in causal inference) ATE definition in terms of the expected outcome (e.g. probabilities instead of log-odds in logistic regression). While this alternative ATE definition is different, the hypothesis test for the ATE being zero remains $\beta_j^{(l)}=0$, as in our ATE definition. Hence, since the main focus of our paper is hypothesis testing, it does not matter deeply which of the two definitions is used.
+For completeness, we also briefly explained what are the usual assumptions that would allow identifying causal effects from a regression equation. Please see our reply to Comments 2-3 within Section 2 of Referee 2 for further details.
 
 \end{enumerate}
 
@@ -256,7 +257,7 @@ comments are provided below.
 
 \item \textbf{Comment:} The critique of Specification Curve Analysis (SCA) feels a bit heavy-handed. Perhaps the authors could consider briefly acknowledging situations where SCA is valid or widely accepted before detailing its pitfalls.
 
-\reply Thank you for pointing this out. In our view, when properly used SCA can be a useful methodology to visually assess the treatment effect heterogeneity and robustness of the findings to the analysis specification. The pitfalls that we referred to were mainly focused on using SCA for formal statistical inference. To address your concern, we added the following text:
+\reply Thank you for pointing this out. In our view, when properly used SCA is a useful methodology to visually assess the treatment effect heterogeneity and robustness of the findings to the analysis specification. The pitfalls that we referred to are mainly focused on using SCA for formal statistical inference, particularly when one computes aggregate measures (such as the median) across heterogeneous treatment effects. To address your concern, we added the following text:
 
 \color{blue} SCA is a useful descriptive tool to assess whether treatment effects are heterogeneous or vary substantially across analysis specifications, or to the contrary whether they are robust to the specification. SCA can also be used as a hypothesis testing tool: \color{black}
 
@@ -268,21 +269,21 @@ comments are provided below.
 
 \begin{enumerate}[leftmargin=*]
 
-\item \textbf{Comment:} Page 5. The subpopulation-encoding notation ($g_{ik}$) relies on a specific weighted sum-to-zero constraint. It would be useful for the authors to include a brief, intuitive explanation of how this constraint behaves in practice, as the current mathematical definition is quite dense.
+\item \textbf{Commment:} Page 5. The subpopulation-encoding notation ($g_{ik}$) relies on a specific weighted sum-to-zero constraint. It would be useful for the authors to include a brief, intuitive explanation of how this constraint behaves in practice, as the current mathematical definition is quite dense.
 
 \reply
 
-We added an explanation how the encoding $g_{ik}$ guarantees that $\sum_{i=1}^n g_{ik}=0$, and an intuitive explanation that this condition simply ensures that the sub-population indicators are orthogonal to the intercept term. Equivalently, one could take the usual dummy indicators for sub-populations, do a least-squares regression of those indicators on the intercept term, and then our $g_{ik}$'s would be the residuals from that regression.
-Because of this orthogonality, $\beta_j^{(l)}$ is an average population effect whereas $g_i^T \delta_j^{(l)}$ are deviations from that average, as shown two displays later in Section 2.
+We added an explanation on how the encoding guarantees that $\sum_{i=1}^n g_{ik}=0$, and an intuitive explanation that this condition simply ensures that the sub-population indicators are orthogonal to the intercept term. Equivalently, one could take the usual binary dummy indicators for sub-populations, do a least-squares regression of those indicators on the intercept term, and then our $g_{ik}$'s would be the residuals from that regression.
+Because of this orthogonality, $\beta_j^{(l)}$ is an average population effect whereas $g_i^T \delta_j^{(l)}$ are sum-to-zero deviations from that average, as shown two displays later in Section 2.
 
 \vspace{0.5cm}
 
 
 \item \textbf{Comment:} Page 5. Could you please clarify if the definition of treatment effect in terms of the derivative of $F\circ\mathbb{F}$ is mainstream or a specialized definition for your paper? Marginal effects are often defined in terms of the derivative of $\mathbb{E}$ (Ai and Norton 2003) instead, which accounts for the scale induced by the link function. Of course, this does not affect linear regression, but it induces a difference for other GLMs.
 
-\reply We added this alternative definition of treatment effect alongside our original definition, and explained that it is particularly popular in the causal inference literature. Specifically, the treatment effect is $(F^{-1})' (x_i, z_i, g_i) [ \beta_j^{(l)} + g_i^T \delta_j^{(l)} ]$ and the ATE is $\beta_j^{(l)} \frac{1}{n} \sum_{i=1}^n (F^{-1})' (x_i, z_i, g_i)$, where $F^{-1}$ is the inverse link function.
-We also explained that therefore testing for the existence of a treatment effect continues to correspond to testing $\beta_j^{(l)}=0$ as in our original definition, and that testing for a treatment effect in a subpopulation continues to correspond to $\beta_j^{(l)} + g_i^T \delta_j^{(l)} =0$.
-Since the rest of the paper focuses on hypothesis testing, which of the two definitions is used does not affect the rest of the paper much.
+\reply We added this alternative definition of treatment effects in terms of $\mathbb E$ after our original definition, and explained that it is particularly popular in the causal inference literature. Specifically, under the alternative definition the treatment effect is $(F^{-1})' (x_i, z_i, g_i) [ \beta_j^{(l)} + g_i^T \delta_j^{(l)} ]$ and the ATE is $\beta_j^{(l)} \frac{1}{n} \sum_{i=1}^n (F^{-1})' (x_i, z_i, g_i)$ (by virtue of our sum-to-zero encoding of subpopulations), where $F^{-1}$ is the inverse link function.
+We also explained that therefore testing for the existence of a treatment effect continues to correspond to testing $\beta_j^{(l)}=0$ as in our original defnision, and that testing for a treatment effect in a subpopulation continues to correspond to $\beta_j^{(l)} + g_i^T \delta_j^{(l)} =0$.
+Since our paper focuses on hypothesis testing, which of the two definitions is used does not affect the rest of the paper much.
 
 
     \vspace{0.5cm}
@@ -293,11 +294,11 @@ Since the rest of the paper focuses on hypothesis testing, which of the two defi
 That is, one has already excluded any unwanted covariates that would alter the effect of interest, such as colliders or mediators, from the set of control covariates.
 Under such assumption, the main issue is that some of the controls may not be needed because they are conditionally independent from the outcome, given the other covariates. Such controls are called instruments in the causal inference jargon.
 Since including instruments in the outcome equation can lead to substantial variance inflation in the treatment effect estimates (for example, see \cite{papaspiliopoulos:2026}), a possible strategy is to attempt to identify and exclude them, and this was the strategy that we used in \cite{semken:2022}.
-While this strategy leads to asymptotic power gains as $n \to \infty$ under mild assumptions, for finite $n$ one can make mistakes in removing covariates that are truly associated to the outcome (the so-called confounders), and hence one does not get an exact type I error guarantee. To avoid these issues, in this paper we assume that all controls are added, and hence that no confounders are omitted.
+While this latter strategy leads to asymptotic power gains as $n \to \infty$ under mild assumptions, for finite $n$ one can make mistakes in removing covariates that are truly associated to the outcome (the so-called confounders), leading to omitted variable biases, and hence one does not get an exact type I error guarantee. To avoid these issues, in this paper we assume that all controls are added, and hence that no confounders are omitted.
 
 If one knows the DAG behind the causal mechanism the situation is much easier. Given such a DAG, \cite{henckel:2022} showed how to obtain the optimal set of adjustment covariates, which in particular excludes instruments and colliders. 
 Briefly, one should only include as controls the parents of outcome and the parents of any mediators, excluding mediators and descendants of mediators.
-By doing so, one avoids the mentioned variance inflation issues.
+By doing so, one avoids the mentioned variance inflation issues, as well as omitted variable biases.
 
 We added a discussion of these issues to Section 2. We also added a remark that, these considerations notwithstanding, we reiterate that our framework need not be framed within causal inference, and that it can be simply viewed as a strategy to study conditional associations (as we do in the teenager application).
 
@@ -321,7 +322,7 @@ We added a discussion of these issues to Section 2. We also added a remark that,
 
     \reply Indeed, the prior is conditional of $\sigma_l^2$, we clarified this in Expression (4). We also clarified that for some GLMs (logistic and Poisson regression, for example) $\sigma_l^2=1$ is fixed, whereas in others (e.g. linear regression) it is unknown and one must set a prior on $\sigma_l^2$.
 
-We also added a remark that the unit information interpretation holds exactly only for linear regression. For other GLMs, the Fisher information matrix depends on $W^T M(\theta_0) W$ as you noted, where $M(\theta_0)$ is a diagonal matrix measuring the variance of each observation and $\theta_0$ is the data-generating truth. Since $\theta_0$ is unknown, one cannot use exactly Fisher's information matrix, which is the reason why we used $W^T W$ instead. We also added a note that a possible alternative proposed by \cite{sabanes:2011} is to evaluate $M(\theta)$ at $\theta = 0$.
+We also added a remark that the unit information interpretation holds exactly only for linear regression. For other GLMs, the Fisher information matrix depends on $W^T M(\theta_0) W$ as you noted, where $M(\theta_0)$ is a diagonal matrix measuring the variance of each observation and $\theta_0$ is the data-generating truth. Since $\theta_0$ is unknown, one cannot use exactly Fisher's information matrix, which is the reason why we used $W^T W$ instead. We also added a note that a possible alternative proposed by \cite{sabanes:2011} is to use $W^T M(0) W$, that is evaluate $M(\theta)$ at $\theta = 0$.
 
     \vspace{0.5cm}
 
@@ -374,7 +375,7 @@ In the new simulations of Section 5.2, we compare the statistical power of e-var
 
     \item \textbf{Comment:} Were there any missing values in the data set? If so, how were they handled?
 
-    \reply Thank you for pointing this out. There indeed are missing values in the data. Our analysis focuses only on complete observations, and therefore our findings should be interpreted as being conditional on this completely observed population. We added a remark to the paper and a new Table 3 showing the number of observations and of complete observations for each outcome. We also explained that the missings were mostly due to missings in the control covariates,
+    \reply There indeed are missing values in the data. Our analysis focuses only on complete observations, and therefore our findings should be interpreted as being conditional on this completely observed population. We added a remark to the paper and a new Table 2 showing the number of observations and of complete observations for each outcome. We also explained that the missings were mostly due to missings in the control covariates,
 and added a note that one could consider several strategies to handle the missing data and view them as a data analytic choice within the multiverse analysis, and that while interesting such comparisons are beyond our scope.
 
 
@@ -386,7 +387,7 @@ and added a note that one could consider several strategies to handle the missin
     \reply Thank you for the suggestion. We added the following discussion to the paper.
 
 \color{blue}
-The main reason why our findings differ from the original study in \cite{orben:2019} is that the latter used Specification Curve Analysis to estimate a median treatment effect across all outcomes and treatments (as well as also across all possible control covariate configurations). As shown in Figure 5 there is significant heterogeneity of the effects across outcomes and treatments. For example, the point estimate for the association between high TV usage and most outcomes was negative (suggesting that TV usage might be associated with lower chances of poor mental well-being), whereas for social media and internet use the estimates were positive for self-assessed outcomes like depression and low self-esteem and negative for parent-assessed outcomes like high peer problems and low pro-sociality. The median of these heterogeneous effects is close to 0, which led \cite{orben:2019} to conclude that the association between mental well-being and technology use was too small to warrant policy change. We argue that in the presence of strong treatment effect heterogeneity, summaries such as the median can mask the presence of important individual treatment effects.
+The main reason why our findings differ from the original study in \cite{orben:2019} is that the latter used Specification Curve Analysis to estimate a median treatment effect across all outcomes and treatments (as well as also across all possible control covariate configurations). As shown in Figure 5 there is significant heterogeneity of the effects across outcomes and treatments. For example, the point estimate for the association between high TV usage and most outcomes was negative (suggesting that TV usage might be associated with lower chances of poor mental well-being), whereas for social media and internet use the estimates were positive for self-assessed outcomes like depression and low self-steem and negative for parent-assessed outcomes like high peer problems and low pro-sociality. The median of these heterogeneous effects is close to 0, which led \cite{orben:2019} to conclude that the association between mental well-being and technology use was too small to warrant policy change. We argue that in the presence of strong treatment effect heterogeneity, summaries such as the median can mask the presence of important individual treatment effects.
 We remark that there are observational studies \cite{valkenburg:2022}, randomized controlled trials \cite{allcott:2020,allcott:2022} and natural experiments \cite{braghieri:2022} indicating that there is a negative effect of social media on self-reported mental well-being, aligning with our findings.
 
 \color{black}
