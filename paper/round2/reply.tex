@@ -69,17 +69,17 @@ For your convenience, the updated text in the manuscript is highlighted in blue.
 
     \reply Thank you for the opportunity to revise the manuscript. We have thoroughly revised it along the directions suggested by the referees (and, in particular, Points 1-2 raised by Referee 1). 
 In fact, the observations from the referees made us realize that we had previously taken an overly simplistic view of e-values that was almost entirely focused on multiplicity control. The revised paper views their use more broadly, and to reflect that we updated the title to ``The role of e-values in multiverse analysis'' (before we mentioned the term ``multiplicity control'' explicitly).
-We now discuss at greater depth that e-values may also be appealing in multiverse analyses for their flexibility in allowing one to combine evidence across hypotheses, and across datasets and time. In fact, our updated results indicate that e-values often have limited interest purely in terms of FDR control, since the Benjamini-Yekutieli p-value adjustment also controls the FDR and usually exhibits higher statistical power (except in large multiverses where one tests many hypotheses). Hence, the main appeal of e-values may lie in their flexibility.
+We now discuss at greater depth that e-values may also be appealing in multiverse analyses for their flexibility in allowing one to combine evidence across hypotheses, and across datasets and time. In fact, our updated results indicate that e-values often have limited interest purely in terms of FDR control. As pointed by Referee 1 the Benjamini-Yekutieli p-value adjustment also controls the FDR, and our findings suggest that the latter usually exhibits slightly higher statistical power (except in large multiverses where one tests many hypotheses). Hence, the main appeal of e-values may lie in their flexibility.
 
 We illustrated these issues by extending our simulation study, where we considered multiverses of various sizes and we added the Benjamini-Yekutieli procedure as a benchmark. We also showed in our teenager application how to use e-values to obtain overall measures of evidence that a treatment has no effect on any outcome, and on combining the evidence provided by two independent studies.
 Other significant changes include:
 \begin{itemize}[leftmargin=*]
 \item  Fixing the error in the write-up of the sum-to-zero constraint pointed out by Referee 1
 
-\item Clarifying the terminology of ``treatment effect'', in particular explaining that it does not necessarily refer to causal effects, discussing an alternative definition mentioned by the referees, and discussing under what conditions the effect could be claimed to be causal.
+\item Clarifying the terminology of ``treatment effect'', in particular explaining that it does not necessarily refer to causal effects, discussing an alternative definition mentioned by the referees (which does not affect hypothesis testing, since $\beta_{jk}=0$ continues to implies no treatment effect under the alternative definition), and discussing under what conditions the effect could be claimed to be causal.
 \item We added references to the introduction and to other places suggested by Referee 2, to better frame our work within the literature.
 
-\item We added an analytical comparison of Benjamini-Yekutieli p-value adjustment and the e-BH procedure for e-values (Section 3). The comparison suggests in which settings either procedure may be expected to have higher statistical power, and these observations match what we observe in our empirical results: while the power of both procedures does not differ massively, BY is better for smaller multiverses, and e-values are better for larger multiverses.
+\item We added an analytical comparison of Benjamini-Yekutieli p-value adjustment and the e-BH procedure for e-values (Section 3). The comparison suggests in which settings either procedure may be expected to have higher statistical power, and these observations match what we observe in our empirical results: while the power of both procedures does not differ massively, BY has better power for smaller multiverses, and e-values have better power for larger multiverses.
 
 \item We added a new simulation study in Section 4.2 that mimics more closely a multiverse analysis setting. It considers multiple outcomes, a mix of truly active and truly inactive treatments, and covariate values are drawn from the teenager data to reflect a dependence structure that could be found in a real application.
 \end{itemize}
@@ -118,17 +118,17 @@ We corrected the paper accordingly. We also checked that there were no errors in
     
     \reply The simulation study in our previous submission included $p_x=10$ covariates, with a mix of null and non-null hypotheses (corresponding to $\beta_i^*=0$ and $\beta_i^* = 0.15, 0.3, 0.5$). Since covariate values were generated from a correlated multivariate Gaussian, the corresponding point estimates $\hat{\beta}_i$ were also correlated, inducing a correlation between the tests being performed. This being said, we agree that it is interesting to consider a further simulation setup that mimics a real-life multiverse setting. To address your concern, we added a new simulation study inspired by the teenager well-being MCS dataset to which we later apply our multiverse framework.
 
-The new simulation study (Section 4.2) considers 5 treatments and 14 control covariates.
+The new simulation study (Section 4.2) considers $p_x=5$ treatments and $p_z=14$ control covariates.
 Their values are generated by sampling with replacement from the MCS data,
 so that the covariate correlation structure and the dependence between tests in our simulations match those of the MCS data.
 We considered two sample sizes $n=1,000$ and $n=10,000$, and a moderately-sized multiverse with $L=5$ outcomes and a larger multiverse with $L=20$ outcomes, leading to a total of 4 simulation settings.
-We then set generate values for each outcome from a linear regression model where some of the data-generating $\beta_i^*=0$ and some $\beta_i^* \neq 0$, so that there is a mix of truly active and truly inactive treatments.
+We then generate values for each outcome from a linear regression model where some of the data-generating $\beta_i^*=0$ and some $\beta_i^* \neq 0$, so that there is a mix of truly active and truly inactive treatments.
 
 We also applied the closed e-BH procedure (which has strictly higher power than e-BH) to the ensemble, as you requested.
 Per your next comment, we also considered Benjamini-Yekutieli P-value adjustment as an alternative strategy to control the FDR.
-Briefly, the power of the top two e-variable procedures was similar to that of BY adjustment, with slight advantages for the latter in the smaller multiverse and slight advantages for the former in the larger multiverse.
+Briefly, the power of the top two e-variable procedures was similar to that of BY adjustment, with slight advantages for the latter in the smaller multiverse with $L=5$ outcomes and slight advantages for the former in the larger multiverse with $L=20$ outcomes.
 We observed similar findings in the teenager data, where BY rejected more hypotheses than closed e-BH.
-This made us realize that the merits of e-variables for multiverse analysis lie not so much in FDR control, rather than on their flexibility in allowing to combine evidence across hypotheses and across independent datasets, and we updated the paper in this direction. 
+This made us realize that the merits of e-variables for multiverse analysis lie not so much in FDR control (unless the multiverse is large), rather than on their flexibility in allowing to combine evidence across hypotheses and across independent datasets, and we updated the paper in this direction. 
 In particular, the changed the title from ``e-values for multiplicity control in multiverse analysis'' to ``The role of e-values in multiverse analysis'', we updated the abstract, introduction and the rest of the paper accordingly, including an illustration of aggregating evidence with e-values in the teenager data in Section 5.2.
 See also our next point below.
 
@@ -150,7 +150,7 @@ For small $P_{[k]}$, e-BH roughly seeks the largest $k$ such that
 \nonumber
 \end{align}
 whereas BY approximately uses $P_{[k]} \leq (\alpha k)/[K (\ln(K) + 0.577)]$.
-Therefore, if $(\ln P_{[k]})^2 > \ln(K) + 0.577$ then one expects BY to have higher power for rejecting these hypotheses, and otherwise e-BH has higher power. Because of the step-up nature of the e-BH and BY procedures, the hypotheses that are actually rejected are not driven by the most extreme P-values but rather by the smallest P-value satisfying the threshold.
+Therefore, if $(\ln P_{[k]})^2 > \ln(K) + 0.577$ then one expects BY to have higher power for rejecting these hypotheses, and otherwise e-BH has higher power. Because of the step-up nature of the e-BH and BY procedures, the hypotheses that are actually rejected are not driven by the most extreme (smallest) P-values but rather by the largest $k$ satisfying the threshold.
 
 As mentioned, both in our experiments and in the teenager data, BY-adjusted P-values has similar but overall slightly higher power than applying the closed e-BH procedure to calibrated e-variables.
 Therefore, the main appeal of e-variables for multiverse analysis may lie in their flexibility to combine evidence across hypotheses and across datasets.
@@ -169,10 +169,8 @@ For the new multiverse simulations study in Section 4.2 we also used 1,000 repet
 
     \item \textbf{Comment:} This framework is described in terms of treatments and average treatment effects, and the derivative of the link-transformed mean is called an ATE, but (a) in the logistic case this is a conditional log-odds coefficient, not an ATE in the usual causal sense, and (b) the MCS application is observational, with the authors themselves describing findings as associations in the abstract.
     
-    \reply \david{Clarify ATE nomenclature and add a note that we do not mean treatment effects in a causal inference sense (unless the usual assumptions for causal inference are met).}
-
-Thank you for pointing this out. We did not mean to use the term treatment effect in a causal sense, but rather as a measure of conditional treatment-outcome association.
-We added a remark to Section 2 where we introduce the term to clarify this issue, and also that usually ATEs are not defined in terms of average log-odds ratios.
+    \reply Thank you for pointing this out. We clarified that we did not mean to use the term treatment effect in a causal sense, but rather as a measure of conditional treatment-outcome association.
+We added a remark to Section 2 where we introduce the term to clarify this issue, and also that usually ATEs are not defined in terms of average (conditional) log-odds ratios.
 We then outlined an alternative (and more usual, in causal inference) ATE definition in terms of the expected outcome (e.g. probabilities instead of log-odds in logistic regression). While this alternative ATE definition is different, the hypothesis test for the ATE being zero remains $\beta_j^{(l)}=0$, as in our ATE definition. Hence, since the main focus of our paper is hypothesis testing, it does not matter deeply which of the two definitions is used.
 For completeness, we also briefly explained what are the usual assumptions that would allow identifying causal effects from a regression equation. Please see our reply to Comments 2-3 within Section 2 of Referee 2 for further details.
 
@@ -273,7 +271,7 @@ comments are provided below.
 
 \reply
 
-We added an explanation on how the encoding guarantees that $\sum_{i=1}^n g_{ik}=0$, and an intuitive explanation that this condition simply ensures that the sub-population indicators are orthogonal to the intercept term. Equivalently, one could take the usual binary dummy indicators for sub-populations, do a least-squares regression of those indicators on the intercept term, and then our $g_{ik}$'s would be the residuals from that regression.
+We added an explanation on how the encoding guarantees that $\sum_{i=1}^n g_{ik}=0$, and an intuitive explanation that this condition simply ensures that the sub-population indicators are orthogonal to the intercept term. Equivalently, one could take the usual binary dummy indicators for sub-populations, do a least-squares regression of those indicators on the intercept term, and then our $g_{ik}$'s would be the residuals from that regression (that is, to taking the dummy indicators and subtracting their mean).
 Because of this orthogonality, $\beta_j^{(l)}$ is an average population effect whereas $g_i^T \delta_j^{(l)}$ are sum-to-zero deviations from that average, as shown two displays later in Section 2.
 
 \vspace{0.5cm}
@@ -282,7 +280,7 @@ Because of this orthogonality, $\beta_j^{(l)}$ is an average population effect w
 \item \textbf{Comment:} Page 5. Could you please clarify if the definition of treatment effect in terms of the derivative of $F\circ\mathbb{F}$ is mainstream or a specialized definition for your paper? Marginal effects are often defined in terms of the derivative of $\mathbb{E}$ (Ai and Norton 2003) instead, which accounts for the scale induced by the link function. Of course, this does not affect linear regression, but it induces a difference for other GLMs.
 
 \reply We added this alternative definition of treatment effects in terms of $\mathbb E$ after our original definition, and explained that it is particularly popular in the causal inference literature. Specifically, under the alternative definition the treatment effect is $(F^{-1})' (x_i, z_i, g_i) [ \beta_j^{(l)} + g_i^T \delta_j^{(l)} ]$ and the ATE is $\beta_j^{(l)} \frac{1}{n} \sum_{i=1}^n (F^{-1})' (x_i, z_i, g_i)$ (by virtue of our sum-to-zero encoding of subpopulations), where $F^{-1}$ is the inverse link function.
-We also explained that therefore testing for the existence of a treatment effect continues to correspond to testing $\beta_j^{(l)}=0$ as in our original defnision, and that testing for a treatment effect in a subpopulation continues to correspond to $\beta_j^{(l)} + g_i^T \delta_j^{(l)} =0$.
+We also explained that therefore testing for the existence of a treatment effect continues to correspond to testing $\beta_j^{(l)}=0$ as in our original definition, and that testing for a treatment effect in a subpopulation continues to correspond to $\beta_j^{(l)} + g_i^T \delta_j^{(l)} =0$.
 Since our paper focuses on hypothesis testing, which of the two definitions is used does not affect the rest of the paper much.
 
 
@@ -293,8 +291,8 @@ Since our paper focuses on hypothesis testing, which of the two definitions is u
     \reply This was indeed not sufficiently clear. Our assumption is that the set of control covariates is a so-called valid adjustment set\citep{henckel:2022} that allows identifying the effect of interest. 
 That is, one has already excluded any unwanted covariates that would alter the effect of interest, such as colliders or mediators, from the set of control covariates.
 Under such assumption, the main issue is that some of the controls may not be needed because they are conditionally independent from the outcome, given the other covariates. Such controls are called instruments in the causal inference jargon.
-Since including instruments in the outcome equation can lead to substantial variance inflation in the treatment effect estimates (for example, see \cite{papaspiliopoulos:2026}), a possible strategy is to attempt to identify and exclude them, and this was the strategy that we used in \cite{semken:2022}.
-While this latter strategy leads to asymptotic power gains as $n \to \infty$ under mild assumptions, for finite $n$ one can make mistakes in removing covariates that are truly associated to the outcome (the so-called confounders), leading to omitted variable biases, and hence one does not get an exact type I error guarantee. To avoid these issues, in this paper we assume that all controls are added, and hence that no confounders are omitted.
+Since including instruments in the outcome equation can lead to substantial variance inflation in the treatment effect estimates (for example, see \cite{papaspiliopoulos:2026}), a possible strategy is to attempt to identify and exclude such covariates, and this was the strategy that we used in an earlier paper \cite{semken:2022}.
+While this latter strategy leads to asymptotic power gains as $n \to \infty$ under mild assumptions, for finite $n$ one can make mistakes in removing covariates that are truly associated to the outcome (the so-called confounders), leading to omitted variable biases, and hence one does not get an exact finite $n$ type I error guarantee. To avoid these issues, in this paper we assume that all controls are added, and hence that no confounders are omitted, at the potential risk of variance inflation and hence decreased statistical power.
 
 If one knows the DAG behind the causal mechanism the situation is much easier. Given such a DAG, \cite{henckel:2022} showed how to obtain the optimal set of adjustment covariates, which in particular excludes instruments and colliders. 
 Briefly, one should only include as controls the parents of outcome and the parents of any mediators, excluding mediators and descendants of mediators.
@@ -314,7 +312,7 @@ We added a discussion of these issues to Section 2. We also added a remark that,
 
 \item \textbf{Comment:} Some references on e-values would be welcomed at the beginning of this section.
 
-\reply Although we had already referenced \cite{vovk:2021,gruenwald:2024,chugg:2026,ramdas:2025} in the introduction, we repeated these references in Section 3 per your request.
+\reply We repeated references \cite{vovk:2021,gruenwald:2024,chugg:2026,ramdas:2025} that we had already provided in the introduction so that they now also feature in Section 3, per your request.
 
 \vspace{0.5cm}
 
@@ -342,7 +340,7 @@ We also added a remark that the unit information interpretation holds exactly on
 
     \reply We used this structure as a simple one that allows for moderate correlations. In our experience, there isn't a typical amount of collinearity that would be representative across Social Sciences applications, rather this depends strongly on the setting. For example, in our teenager study most pairwise correlations are below 0.5, whereas in Macroeconomics applications studying GDP growth based on country-level indicators many covariates exhibit stronger correlations (often $>0.9$).
 
-To address this issue, in our new simulation study in Section 5.2 (which we added per Referee 1's request) we draw covariate values from the actual teenager data. In this way, the covariate correlation structure in our simulations is the same as that in our motivating application, so it would be at least representative of this type of applications.
+To address this issue, in our new simulation study in Section 5.2 (which we added per Referee 1's request) we draw covariate values from the actual teenager data. In this way, the covariate correlation structure in our simulations is the same as that in our motivating application, so it would be at least representative of this type of application.
 
     \vspace{0.5cm}
 
@@ -357,8 +355,8 @@ In the new simulations of Section 5.2, we compare the statistical power of e-var
 
     \item \textbf{Comment:} Please report (general) computing times to give the reader an idea of the different computational costs, which are previously mentioned.
 
-    \reply{\color{green} We reported in Table 2 in Section 4.1 the median computing time, over the 1,000 repetitions, to obtain the 10 e-values corresponding to the 10 regression coefficients $\beta_i$, $i=1,\ldots,10$, in linear and logistic regression. Median computing times are short for the universal mixture and calibrated e-variables: they are consistently below 1 second across all sample sizes in both linear and logistic regression. The median computing times are much longer the soft rank e-variable, reaching more than 3 minutes in logistic regression with 10,000 samples.
-}
+    \reply We reported in Table 2 in Section 4.1 the median computing time, over the 1,000 repetitions, to obtain the 10 e-values corresponding to the 10 regression coefficients $\beta_i$, $i=1,\ldots,10$, in linear and logistic regression. Median computing times are short for the universal mixture and calibrated e-variables: they are consistently below 1 second across all sample sizes in both linear and logistic regression. The median computing times are much longer the soft rank e-variable, reaching more than 3 minutes in logistic regression with 10,000 permutations. Basically, the increased cost of the soft-rank e-variable arises from computing e-values for the 10,000 permutations, that is its cost is roughly 10,000 larger (although one could one parallelization, of course).
+
 
 \end{enumerate}
 

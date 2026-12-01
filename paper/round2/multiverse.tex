@@ -121,11 +121,11 @@
 \affil[3]{\orgdiv{Data Science Center}, \orgname{Barcelona School of Economics}, \orgaddress{\street{Ram\'on Trias Fargas 25}, \city{Barcelona}, \postcode{08005}, \country{Spain}}}
 
 
-\abstract{Multiverse analysis refers to a situation where one wishes to assess the association between multiple possible treatment definitions and multiple possible outcome definitions, potentially within multiple sub-populations, among other possible analysis specifications. The multiverse is a useful exploratory tool to assess heterogeneity across the considered specifications, but it is sometimes also used to assess statistical significance. Then, it is critical to ensure the \color{blue} statistical validity \color{black} of the findings. 
-We study the use of e-values within generalized linear models as a \color{blue} hypothesis testing tool for such multiverse analyses. E-values allow one to control the false discovery rate (FDR) across multiple tests, and to flexibly combine evidence across hypotheses and across datasets. \color{black}
-We compare \color{blue} via simulations \color{black} the performance of several approaches: universal e-values, soft-rank e-values, and p-to-e calibration. We find that, for problem characteristics typically encountered in multiverse analyses, \color{blue} a mixture-based and an inverse-root based \color{black} p-to-e calibration significantly outperform the other two approaches in statistical power.
-Said power is however moderate unless the sample size or effect sizes are large enough, \color{blue} and slightly lower than when using Benjamini-Yekutieli adjusted p-values. Hence, e-values bring limited benefits purely for FDR control, their main asset being aggregating evidence over hypotheses or over datasets. We illustrate these features in an  \color{black}
-application studying the association between teenager technology use and mental well-being, where we find an association between depression, low self-steem and peer problems with internet, social media \color{blue} and television use. \color{black}}
+\abstract{Multiverse analysis refers to a situation where one wishes to assess the association between multiple possible treatment definitions and multiple possible outcome definitions, potentially within multiple sub-populations, among other possible analysis specifications. The multiverse is a useful exploratory tool to assess heterogeneity across such specifications, but it is sometimes also used to assess statistical significance. Then, it is critical to ensure the \color{blue} statistical validity \color{black} of the findings. 
+We study the use of e-values within generalized linear models as a \color{blue} hypothesis testing tool for multiverse analysis. E-values allow one to control the false discovery rate (FDR) across multiple tests, and to flexibly combine evidence across hypotheses and across datasets. \color{black}
+We compare \color{blue} via simulations \color{black} the performance of several approaches: universal e-values, soft-rank e-values, and p-to-e calibration. For problem characteristics typically encountered in multiverse analyses, \color{blue} a mixture-based and an inverse-root based \color{black} p-to-e calibration significantly outperform the other two approaches in statistical power.
+Said power is however moderate unless the sample size or effect sizes are large enough, \color{blue} and slightly lower than for Benjamini-Yekutieli adjusted p-values, unless the multiverse size is large. Hence, e-values bring limited benefits purely for FDR control, their main asset being aggregating evidence over hypotheses or over datasets. We illustrate these features to  \color{black}
+study the association between teenager technology use and mental well-being, where we find an association between depression, low self-steem and peer problems with internet, social media \color{blue} and television use. \color{black}}
 
 \keywords{multiverse analysis, e-value, multiple testing, false discovery rate}
 
@@ -147,22 +147,22 @@ Beyond the Social Sciences, similar situations arise in other fields. In Biomedi
 \color{blue} Furthermore, there may also be more than one dataset that one can conceivably use. \color{black}
 
 Multiverse analysis \citep{steegen:2016} provides a data analysis framework to consider such multiple outcome-treatment-subpopulation\color{blue}-dataset \color{black} combinations.
-A key pitfall that it seeks to avoid is selective reporting, whereby researchers consider all treatment-outcome-subpopulation\color{blue}-dataset \color{black}  
+A key pitfall that it seeks to avoid is selective reporting, whereby researchers consider all %treatment-outcome-subpopulation\color{blue}-dataset \color{black}  
 combinations and report only those where the estimated effects are larger or more statistically significant. Critically, selective reporting occurs when a researcher fails to indicate all the combinations that were considered.
 By acknowledging all such combinations, multiverse analysis serves as an excellent exploratory data analysis method to assess the heterogeneity of results across various analysis specifications.
-\color{blue} Further, if one observes consistent trends across comparisons (for example, a treatment having an effect on multiple outcomes) or across datasets, one may informally have stronger evidence that said treatment effects exist. \color{black}
+\color{blue} Further, if one observes consistent trends across comparisons (for example, similar estimated treatment effect on multiple outcomes) or across datasets, one may informally have stronger evidence that said treatment effects exist. \color{black}
 In some instances, researchers may be interested in going beyond a descriptive analysis to also assess statistical significance. 
 \color{blue} In this paper we investigate the use of e-values as a tool to assess significance within a multiverse analysis. \color{black}
 %In this paper we study the use of a simple approach to multiplicity control in multiverse analysis based on e-values. %The approach is discussed by \cite{ramdas:2025} (Chapter 5.2), and combines ideas from likelihood ratio tests and Bayes factors.
 E-values are an increasingly popular hypothesis testing framework that has several features relative to p-values.
 %When comparing two hypotheses, e-values accumulate evidence against the null hypothesis similarly to a Bayes factor (see \cite{kass_raftery:1995} for a review). 
-\color{blue} First, e-values are well-suited to control the false discovery rate (FDR) in multiple comparisons, and there are situations when one tests many hypotheses where they can have higher statistical power than Benjamini-Yekutieli p-value adjustments \citep{wang_ruodu:2022,benjamini:2001}. There are also settings where the power can be lower, as we discuss here. Second, e-values enable anytime-valid inference, which allows accumulating evidence across multiple datasets and making decisions sequentially, based on the evidence accumulated at any given point in time. %Universal inference e-values are a type of e-value which (as the name suggests) can be applied to any setting, including those where test statistics follow an unknown distribution and hence p-values are not applicable.
+\color{blue} First, e-values are well-suited to control the false discovery rate (FDR) in multiple comparisons, and in situations where one tests many hypotheses they can have higher statistical power than Benjamini-Yekutieli p-value adjustments \citep{wang_ruodu:2022,benjamini:2001}. There are also settings where the power can be lower, as we discuss here. Second, e-values enable anytime-valid inference, which allows accumulating evidence across multiple datasets and making decisions sequentially, based on the evidence accumulated at any given point in time. %Universal inference e-values are a type of e-value which (as the name suggests) can be applied to any setting, including those where test statistics follow an unknown distribution and hence p-values are not applicable.
 Third, e-values allow combining evidence across hypotheses, for example on the effect of a treatment across multiple outcomes, or on its effect in multiple sub-populations. In summary, e-values give the researcher a fair amount of flexibility for testing hypothesis while preserving statistical validity, and both issues are relevant for multiverse analysis. \color{black}
 For seminal papers on e-values see \cite{vovk:2021,gruenwald:2024,chugg:2026}, and for an excellent monograph see \cite{ramdas:2025}.
 %In such circumstances one may wish to control some measure of false discoveries, and it is then critical to account for the multiple comparisons being performed. This is the strategy followed in this paper. 
 To be clear, we do not argue that hypothesis testing should be preferred over descriptive analyses or confidence intervals, simply that if one wishes to test hypotheses then this should be done properly.
 
-Before proceeding, we discuss a popular alternative strategy to reporting all the performed comparisons: focus the analysis on some summary measure across all comparisons. 
+Before proceeding, we discuss a popular alternative strategy to reporting all the performed treatment-outcome-subpopulation-dataset comparisons: focus the analysis on some summary measure across all comparisons. 
 This is the standard approach for meta-analyses in Biomedicine, where one combines the evidence for the effect of a medical treatment (or family or related treatments) across studies (typically, randomized clinical trials). 
 Therein, it is common to account for treatment effect heterogeneity, often driven by differences in the patient population targeted by each study.
 A notable example in the Social Sciences, where randomized trials are rare, is Specification Curve Analysis (SCA, \cite{simonsohn:2020}). 
@@ -172,7 +172,7 @@ An advantage of using a single summary measure over multiple comparisons is that
 However, we urge strong caution in the sense that aggregate measures should only be used in appropriate circumstances.
 A critical pitfall is that, when the treatments are not comparable or there is significant heterogeneity in their effects, the aggregate measure may be highly misleading.
 For example, \cite{semken:2022} showed that SCA led \cite{orben:2019} to erroneously concluding that the association between technology use and teenager well-being was practically negligible. The reason was that the association was near-zero for some technologies such as television use, but large for others such as mobile phones, and hence overall mild on the average.
-Another critical issue arises when the aggregate measure is obtained across multiple possible subsets of control covariates, an option that is explicitly considered in SCA.
+Another issue arises when the aggregate measure is obtained across multiple possible subsets of control covariates, an option that is explicitly considered in SCA.
 This is inadequate because one combines quantities that have a different statistical meaning, such as marginal and conditional associations, and hence the summary has no natural interpretation. % (on top of heterogeneity issues mentioned earlier, which may also occur across subsets of control covariates).
 For example, assessing the conditional association between salary and gender given an individual's job position, education and other characteristics has a different meaning than assessing the marginal association between salary and gender. Namely, a marginal association between gender and salary can be partially driven by people from different genders making different career choices, whereas an association between gender and salary within people with the same job position, education and characteristics suggests a possible salary discrimination. %\paul{I think "gender" would be more appropriate than sex} \david{In a previous paper a referee complained that we used gender, and said that sex was more appropriate. To be precise, both are reasonable, sex is based on biology and gender on self-identification, and the example that we mention can be applied to either. So take your pick, I'm happy either way. :-)} \paul{I think that in this case discrimination would be based on gender, to be precise not even self-identified gender but perceived gender, rather than biological sex. There is a bit of politics around the sex/gender wording but given the journal we will be submitting (Journal of Sociological Methods and Research), my bet would be that "gender" is preferred by reviewers.}
 See \cite{semken:2022} for an in-depth discussion of issues with SCA.
@@ -193,15 +193,15 @@ Estimating the local FDR accurately requires the number of hypotheses being test
 Further related work includes the optimal discovery procedure of~\cite{storey:2007}, and the Bayesian discovery procedure of~\cite{guindani:2009}. See~\cite{efron:2012} for a monograph on FDR control.
 
 \color{blue} Similar to BY-adjusted p-values, \color{black} e-values provide a finite-$n$ FDR control that does not require estimating nuisance parameters, and which holds regardless of the number of tests being performed and of their dependence structure. This is relevant in multiverse analysis, where tests cannot be assumed independent.
-As mentioned, another feature of e-values is that they are composable: \color{blue} they can be multiplied across independent datasets or averaged across multiple arbitrary hypotheses %(corresponding to subpopulations where a treatment effect is tested, for example) 
+As mentioned, another feature of e-values is that they are composable: \color{blue} they can be multiplied across independent datasets or averaged across multiple hypotheses %(corresponding to subpopulations where a treatment effect is tested, for example) 
 to obtain valid overall measures of evidence. \color{black}
 A main limitation of e-values relative to p-values, q-values and empirical Bayes is that the latter usually have a higher statistical power, provided that their assumptions hold. 
 Therefore, e-values are most appropriate for datasets where one has relatively large sample sizes. Otherwise, while FDR control is ensured, one may obtain few statistically significant findings. In this paper, we consider several strategies to obtain e-values and compare their power via simulation studies that mimic common sample sizes and problem dimensions encountered in multiverse analysis within the Social Sciences. \color{blue} We also compare their power to BY p-value adjustment. \color{black} Our findings suggest that simple p-to-e calibration rules, which convert a p-value into an e-value, attain higher statistical power than generic strategies such as universal e-values \citep{wasserman:2020} and soft-rank e-values \citep{koning:2023}. \color{blue} They also suggest that BY adjustments attain similar and overall slightly higher power than e-value procedures, except for large multiverses testing many hypotheses. Hence, the appeal of e-values may lie more in their flexibility to accumulate evidence across hypotheses or across datasets than on FDR control. \color{black}
 
 
 The paper is structured as follows. In Section~\ref{sec:framework} we introduce notation and lay out a generalized linear model framework for treatment effect estimation within a multiverse analysis.
-Section~\ref{sec:evalues} reviews e-values, discusses their use for multiplicity control \color{blue} and to aggregate evidence across hypotheses and across datasets. \color{black}
-Section \ref{sec:simulation} assesses the power of several e-value methods \color{blue} and of BY p-value adjustments \color{black} via linear and logistic regression simulation exercises.
+Section~\ref{sec:evalues} reviews e-values and their use for multiplicity control \color{blue} and to aggregate evidence across hypotheses and across datasets. \color{black}
+Section \ref{sec:simulation} compares several e-value methods \color{blue} and of BY p-value adjustments \color{black} via linear and logistic regression simulations.
 Section~\ref{sec:teenager} applies our methodology to a dataset studying the association between teenager mental well-being and technology use.
 Section~\ref{sec:discussion} concludes.
 
@@ -211,14 +211,14 @@ Section~\ref{sec:discussion} concludes.
 
 
 We lay out a multiverse framework that is based on generalized linear models and closely resembles that of \cite{semken:2022} but provides FDR control guarantees through e-values.
-Consider a setting where one has $L$ outcomes, $p_x$ treatments and $p_z$ control covariates, with $n$ observations for each. Said observations may be potentially split across $p_g \geq 1$ subpopulations.
-\color{blue} The outcomes could be recorded across multiple datasets, each with its own sample size and set of covariates, but we focus our exposition on the common $n$ and $(p_x, p_z)$ for simplicity.  \color{black}
+Consider a setting with $L$ outcomes, $p_x$ treatments and $p_z$ control covariates, with $n$ observations for each. Said observations may be potentially split across $p_g \geq 1$ subpopulations.
+\color{blue} Our setup extends directly to situations where the outcomes are recorded across multiple datasets, each with its own sample size and set of covariates, but we focus on the common $n$ and $(p_x, p_z)$ for simplicity.  \color{black}
 Let $y^{(l)} \in \mathbb{R}^n$ for $l=1,\ldots,L$ be the observed outcomes,
 $X$ the $n \times p_x$ matrix and $Z$ the $n \times p_z$ with the treatment and control covariates (respectively),
 and $G$ a $n \times p_g$ matrix enconding the subgroup information (if one is not interested in subgroups, then $G$ is omitted).
 Let $x_i$, $z_i$ and $g_i$ be the $i^{th}$ row in $X$, $Z$ and $G$ respectively.
-Throughout, we denote expectations by $\mathbb E$, probabilities by $\mathbb P$, and by $\mathbb E_P$ and $\mathbb P_P$ expectations and probabilities when data are generated by a specific distribution $P$.
-Further, we denote by $p$ the density (or probability mass) function associated to a distribution $P$, and by $q$ those associated to a distribution $Q$.
+Throughout, we denote expectations by $\mathbb E$, probabilities by $\mathbb P$, and by $\mathbb E_P$ and $\mathbb P_P$ expectations and probabilities when data are generated by a distribution $P$.
+Further, we denote by $p$ the density (or probability mass) function associated to a distribution $P$, and by $q$ that for a distribution $Q$.
 
 A generalized linear model for outcome $l$ assumes that
 \begin{align}
@@ -252,7 +252,7 @@ Intuitively, our coding ensures that the $g_{ik}$'s are orthogonal to the interc
 \beta_{jk}^{(l)}=  \frac{\partial}{\partial x_{ij}} F(\mathbb E (y_i^{(l)} \mid x_i, z_i, g_i)) 
 = \beta_j^{(l)} + g_i^T \delta_j^{(l)}
 = \beta_j^{(l)} + \color{blue} (1-\rho_k) \color{black} \delta_{jk}^{(l)} - \sum_{m \neq k} \delta_{jm}^{(l)} \color{blue} \rho_m \color{black}.
-\nonumber
+\label{eq:treatment_effect}
 \end{align}
 The corresponding average treatment effect (ATE) across all individuals is
 \begin{align}
@@ -262,21 +262,27 @@ The corresponding average treatment effect (ATE) across all individuals is
 \end{align}
 
 \color{blue} 
-We remark that we use the treatment effect nomenclature without pretension that it necessarily represents a causal effect. Rather, $\beta_j^{(l)}$ measures the conditional association between treatment $j$ and outcome $l$, given control covariates. For example, in our teenager application we find associations between mental well-being and technology use, but we do not claim said associations to be necessarily causal. For $\beta_j^{(l)}$ to identify a causal effect in our framework, two further assumptions are needed (see \cite{hernan:2010}, Chapter 15, for example). Briefly, a first assumption is that the outcome equation \eqref{eq:outcome_equation} specifies correctly the relation between the covariates and the mean of the outcome. Second, that there are no unmeasured confounders.
+We remark that we use the treatment effect nomenclature without pretension that it necessarily represents a causal effect. Rather, $\beta_j^{(l)}$ measures the conditional association between treatment $j$ and outcome $l$, given control covariates. For example, in our teenager application we find associations between mental well-being and technology use, but we do not claim said associations to be necessarily causal. For $\beta_j^{(l)}$ to identify a causal effect in our framework, two further assumptions are needed (see \cite{hernan:2010}, Chapter 15, for example). Briefly, a first assumption is that the outcome equation \eqref{eq:outcome_equation} specifies correctly the relation between the covariates and the mean of the outcome. The second assumption is that there are no unmeasured confounders.
 
-{\color{green}An alternative definition for the treatment effect, common in the causal inference literature, is the following} 
+An alternative definition for the treatment effect to that in \eqref{eq:treatment_effect}, common in the causal inference literature, is the following
 \begin{align}
- \frac{\partial}{\partial x_{ij}} \mathbb E (y_i^{(l)} \mid x_i, z_i, g_i)
-= (F^{-1})' (x_i, z_i, g_i) [ \beta_j^{(l)} + g_i^T \delta_j^{(l)} ],
+& \frac{\partial}{\partial x_{ij}} \mathbb E (y_i^{(l)} \mid x_i, z_i, g_i)
+  = D_i [ \beta_j^{(l)} + g_i^T \delta_j^{(l)} ],
+\nonumber \\
+&D_i = (F^{-1})' ( \beta_0^{(l)} + z_i^T \eta_z^{(l)} + g_i^T \eta_g^{(l)} + \sum_{j=1}^{p_x} (\beta_j^{(l)} + g_i^T \delta_j^{(l)}) x_{ij} )
 \nonumber
 \end{align}
-so that the effect depends on the individual's covariate values $(x_i, z_i)$. The ATE is then
-\begin{align}
-\beta_j^{(l)} \frac{1}{n} \sum_{i=1}^n (F^{-1})' (x_i, z_i, g_i).
-\nonumber
-\end{align}
-Hence the ATE is 0 when $\beta_j^{(l)}=0$, and the effect in a subpopulation is 0 when $\beta_j^{(l)} + g_i^T \delta_j^{(l)}=0$,
-leading to the same hypothesis tests as our earlier definition.
+where $(F^{-1})'$ denotes the derivative of the inverse link function $F$ in \eqref{eq:outcome_equation}.
+Here the effect depends on the individual's covariate values $(x_i, z_i)$, and
+testing for a treatment effect in subpopulation $g_i$ therefore corresponds to testing $\beta_j^{(l)} + g_i^T \delta_j^{(l)}=0$, as in our previous definition. If one is not interested in subpopulations and drops $g_i$ from the regression equation, then testing $
+\beta_j^{(l)}=0$ tests for a non-zero ATE, also as before.
+
+%The ATE is then
+%\begin{align}
+%\beta_j^{(l)} \frac{1}{n} \sum_{i=1}^n (F^{-1})' (x_i, z_i, g_i).
+%\nonumber
+%\end{align}
+%Hence the ATE is 0 when $\beta_j^{(l)}=0$, and the effect in a subpopulation is 0 when $\beta_j^{(l)} + g_i^T \delta_j^{(l)}=0$, leading to the same hypothesis tests as our earlier definition.
 \color{black}
 
 We consider a multiverse analysis where one is interested in estimating the ATEs $\beta_j^{(l)}$ for $l=1,\ldots,L$ and $j=1,\ldots,p_x$,
@@ -309,7 +315,7 @@ Since including instruments in the outcome equation can lead to substantial vari
 Specifically, \color{black} Bayesian SCA computes a weighted average where weights are given by posterior model probabilities, which as $n \to \infty$ converges to performing inference under a model that includes only the controls that have non-zero effects (under mild conditions).
 \color{blue} While such an strategy leads to power gains as $n \to \infty$, for finite $n$ one can make mistakes in removing controls that are truly associated to the outcome (called confounders in causal inference), and hence one does not get exact type I error control. To avoid these issues, here we include all controls, guaranteeing that no confounders are omitted.
 
-{\color{green}In causal inference,} in the rare situation where one knows the causal mechanism linking the treatment and outcome, specified by a directed acyclic graph, \cite{henckel:2022} showed how to obtain the optimal set of control covariates. %, which in particular excludes instruments and colliders. 
+In causal inference, in the rare situation where one knows the causal mechanism linking the treatment and outcome, specified by a directed acyclic graph, \cite{henckel:2022} showed how to obtain the optimal set of control covariates. %, which in particular excludes instruments and colliders. 
 Briefly, one should only include as controls the parents of outcome and the parents of any mediators, excluding mediators and descendants of mediators.
 By doing so, one avoids the mentioned variance inflation issues, as well as biases due to colliders and mediators.
 These considerations notwithstanding, we reiterate that our framework need not be framed within causal inference. Rather, it is a strategy to study conditional associations (as we do in the teenager application).
@@ -616,25 +622,29 @@ Figure~\ref{fig:simlinreg} reports analogous results for linear regression, reve
 Further, there were no type I errors in our linear regression simulations for $n\in\{100, 500, 1500, 2000\}$ and $\alpha \in \{0.01,0.05\}$. In summary, out of the assessed e-variables, we recommend the mixture calibrator $E^{c1}$ % to test the null hypotheses in \eqref{eq:test}, 
 as it accrues stronger evidence for truly alternative hypotheses. % while appropriately controlling type I error. 
 We remark that such e-values are only properly calibrated when the assumed model is correct (or approximately so), otherwise permutation-based soft-rank e-variables may be preferable for being more robust to model misspecification.
-{\color{green}
+
 \begin{table}[ht]
-\caption{Median computing time in seconds, over the 1,000 repetitions, to obtain the 10 e-values corresponding to the 10 coefficients $\beta_i$, $i=1,\ldots,10$ in linear and logistic regression.}\label{tabtimereg}%
+  \caption{\color{blue} Median computing time in seconds over 1,000 repetitions to obtain the e-values corresponding to the 10 coefficients $\beta_i$, $i=1,\ldots,10$ in linear and logistic regression \color{black}}
+  \label{tabtimereg}%
 \begin{tabular}{c|ccc|ccc}
 \hline
 n    & \multicolumn{3}{c|}{linear} & \multicolumn{3}{c}{logistic} \\ \hline
      & $E^{um}$ & $E^{sr}$ & $E^{c1}$, $E^{c2}$ & $E^{um}$ & $E^{sr}$ & $E^{c1}$, $E^{c2}$  \\
 100  & 0.004 & 2.399 & 0.002 & 0.046 & 12.036 & 0.029\\
 500  & 0.004 & 2.667 & 0.003 & 0.062 & 20.167 & 0.038\\ 
-1000 & 0.005 & 2.999 & 0.003 & 0.083 & 31.439 & 0.047\\
-2000 & 0.007 & 3.916 & 0.004 & 0.112 & 50.225 & 0.067\\
-5000 & 0.011 & 6.354 & 0.007 & 0.203 & 111.91 & 0.129\\
-10000 & 0.016 & 9.437 & 0.009 & 0.372 & 190.630 & 0.241\\ \hline
+1,000 & 0.005 & 2.999 & 0.003 & 0.083 & 31.439 & 0.047\\
+2,000 & 0.007 & 3.916 & 0.004 & 0.112 & 50.225 & 0.067\\
+5,000 & 0.011 & 6.354 & 0.007 & 0.203 & 111.91 & 0.129\\
+10,000 & 0.016 & 9.437 & 0.009 & 0.372 & 190.630 & 0.241\\ \hline
 \end{tabular}
 \end{table}
 
-In Table~\ref{tabtimereg}, we report the median computing time, over the 1,000 repetitions, to obtain the 10 e-values corresponding to the 10 coefficients $\beta_i$, $i=1,\ldots,10$, in the linear and logistic regression models. We report a single measure for $E^{c1}$ and $E^{c2}$ because they were computed together from the same p-value. Median computing times are short for the universal mixture e-variable $E^{um}$ and the calibrated e-variables $E^{c1}$ and $E^{c2}$: they are consistently below 1 second across all sample sizes in both linear and logistic regression. The median computing times are much longer for the soft rank e-variable, reaching more than 3 minutes in logistic regression with 10,000 samples.
-}
 \color{blue}
+In Table~\ref{tabtimereg}, we report the median computing time % over the 1,000 repetitions,
+to obtain the 10 e-values corresponding to $\beta_i$, $i=1,\ldots,10$, in the linear and logistic regression. We report a single time for $E^{c1}$ and $E^{c2}$ because they were computed from the same p-value. Median computing times are consistently below 1 second for the universal mixture e-variable $E^{um}$ and the calibrated e-variables $E^{c1}$ and $E^{c2}$, for each $n$. %: they are consistently below 1 second across all sample sizes in both linear and logistic regression.
+The computing times are much longer for the soft rank e-variable $E^{sr}$, reaching more than 3 minutes in logistic regression with 10,000 permutations.
+
+
 
 \subsection{Multiverse analysis simulation}
 \label{ssec:simulation_multiverse}
@@ -837,9 +847,9 @@ The first analysis is reported in rows 1-5 of Table \ref{tab:mcs_overalltest}. F
 We emphasize that one could also use p-values to test these global null hypotheses. For example, Bonferroni-corrected p-values also control the type I error under the global null and under arbitrary dependences between the hypotheses. In the MCS data, the Bonferroni correction obtains statistically significant evidence (at the 0.05 level) for internet, social media and electronic games, providing a similar message to that in Table \ref{tab:mcs_overalltest}. 
 Hence, in this example the main appeal for e-value aggregation is the interpretability of the provided overall measures of evidence, rather than on statistical power.
 
-The second analysis is shown in the last 2 rows of Table \ref{tab:mcs_overalltest}. It illustrates that, after seeing the MCS data one can obtain further evidence by gathering more data, and easily aggregate that evidence with the e-values in Table \ref{tab:mcs_evalues}, while still controlling type I error for each individual hypotheses. Specifically, \cite{twenge:2018} {\color{green}used the MtF data to study the association between depression (outcome) and social media and TV (treatments) controlling for gender, race, socio-economic status, grade and place of residenc.} Since MCS and MtF are independent studies conducted in different countries, we may obtain a combined e-value for {\color{green}each outcome-treatment pair present in both datasets as the product of the e-values in the MCS study (Table \ref{tab:mcs_evalues}) and that in the MtF study. 
+The second analysis is shown in the last 2 rows of Table \ref{tab:mcs_overalltest}. It illustrates that, after seeing the MCS data one can obtain further evidence by gathering more data, and easily aggregate that evidence with the e-values in Table \ref{tab:mcs_evalues}, while still controlling type I error for each individual hypotheses. Specifically, \cite{twenge:2018} used the MtF data to study the association between depression (outcome) and social media and TV (treatments) controlling for gender, race, socio-economic status, grade and place of residence. Since MCS and MtF are independent studies conducted in different countries, we may obtain a combined e-value for each outcome-treatment pair present in both datasets as the product of the e-values in the MCS study (Table \ref{tab:mcs_evalues}) and that in the MtF study. 
 
-The combined e-value is valid under the joint null hypothesis that there is no association in the MCS study, conditional on the study controls, and that the same holds in the MtF study. That is, a large combined e-value provides evidence that at least one of the two associations exists in the corresponding target population. This does not imply that the association exists in both studies.}
+The combined e-value is valid under the joint null hypothesis that there is no association in the MCS study, conditional on the study controls, and that the same holds in the MtF study. That is, a large combined e-value provides evidence that at least one of the two associations exists in the corresponding target population. This does not imply that the association exists in both studies.
 
 Table 2 in \cite{twenge:2018} reports a significant association between depression and social media and TV (p-values $6.69 \times 10^{-17}$ and $2.58 \times 10^{-8}$ respectively), 
 in an analysis with $n=77,487$ individuals.
@@ -933,11 +943,13 @@ Not applicable.
 
 \bmhead{Data}
 
-The data is available on the \href{https://github.com/paulrognonvael/multiverse.evalues}{dedicated Github repository}.
+The data are available on the \href{https://github.com/paulrognonvael/multiverse.evalues}{Github repository}
+(https://github.com/paulrognonvael/multiverse.evalues).
 
 \bmhead{Code availability}
 
-The code is available on the \href{https://github.com/paulrognonvael/multiverse.evalues}{dedicated Github repository}.
+The code is available on the \href{https://github.com/paulrognonvael/multiverse.evalues}{Github repository}
+(https://github.com/paulrognonvael/multiverse.evalues).
 
 \bmhead{Author's contribution statements}
 
