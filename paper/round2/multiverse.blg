@@ -1,4 +1,4 @@
-This is BibTeX, Version 0.99d (TeX Live 2022/dev/Debian)
+This is BibTeX, Version 0.99d (TeX Live 2025/Debian)
 Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
 The top-level auxiliary file: multiverse.aux
 The style file: sn-mathphys-num.bst
@@ -28,7 +28,7 @@ Reallocated singl_function (elt_size=4) to 100 items from 50.
 Reallocated singl_function (elt_size=4) to 100 items from 50.
 You've used 38 entries,
             7485 wiz_defined-function locations,
-            1423 strings with 16460 characters,
+            1423 strings with 16462 characters,
 and the built_in function-call counts, 270962 in all, are:
 = -- 44315
 > -- 1409

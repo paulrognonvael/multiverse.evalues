@@ -114,7 +114,7 @@
 \author*[2,3]{\fnm{David} \sur{Rossell}}\email{david.rossell@upf.edu}
 %\equalcont{These authors contributed equally to this work.}
 
-\affil*[1]{\orgdiv{BIDSA}, \orgname{Bocconi University}, \orgaddress{\street{Via Roberto Sarfatti, 25}, \city{Milano}, \postcode{20136}, \country{Italy}}}
+\affil[1]{\orgdiv{BIDSA}, \orgname{Bocconi University}, \orgaddress{\street{Via Roberto Sarfatti, 25}, \city{Milano}, \postcode{20136}, \country{Italy}}}
 
 \affil*[2]{\orgdiv{Department of Economics and Business}, \orgname{Universitat Pompeu Fabra}, \orgaddress{\street{Ram\'on Trias Fargas 25}, \city{Barcelona}, \postcode{08005}, \country{Spain}}}
 
@@ -123,9 +123,9 @@
 
 \abstract{Multiverse analysis refers to a situation where one wishes to assess the association between multiple possible treatment definitions and multiple possible outcome definitions, potentially within multiple sub-populations, among other possible analysis specifications. The multiverse is a useful exploratory tool to assess heterogeneity across such specifications, but it is sometimes also used to assess statistical significance. Then, it is critical to ensure the \color{blue} statistical validity \color{black} of the findings. 
 We study the use of e-values within generalized linear models as a \color{blue} hypothesis testing tool for multiverse analysis. E-values allow one to control the false discovery rate (FDR) across multiple tests, and to flexibly combine evidence across hypotheses and across datasets. \color{black}
-We compare \color{blue} via simulations \color{black} the performance of several approaches: universal e-values, soft-rank e-values, and p-to-e calibration. For problem characteristics typically encountered in multiverse analyses, \color{blue} a mixture-based and an inverse-root based \color{black} p-to-e calibration significantly outperform the other two approaches in statistical power.
+We compare \color{blue} via simulations \color{black} the performance of several approaches: universal e-values, soft-rank e-values, and p-to-e calibration. For problem characteristics typically encountered in multiverse analyses, \color{blue} a mixture-based and an inverse root based \color{black} p-to-e calibration significantly outperform the other two approaches in statistical power.
 Said power is however moderate unless the sample size or effect sizes are large enough, \color{blue} and slightly lower than for Benjamini-Yekutieli adjusted p-values, unless the multiverse size is large. Hence, e-values bring limited benefits purely for FDR control, their main asset being aggregating evidence over hypotheses or over datasets. We illustrate these features to  \color{black}
-study the association between teenager technology use and mental well-being, where we find an association between depression, low self-steem and peer problems with internet, social media \color{blue} and television use. \color{black}}
+study the association between teenager technology use and mental well-being, where we find an association between depression, low self-esteem and peer problems with internet, social media \color{blue} and television use. \color{black}}
 
 \keywords{multiverse analysis, e-value, multiple testing, false discovery rate}
 
@@ -157,13 +157,13 @@ In some instances, researchers may be interested in going beyond a descriptive a
 E-values are an increasingly popular hypothesis testing framework that has several features relative to p-values.
 %When comparing two hypotheses, e-values accumulate evidence against the null hypothesis similarly to a Bayes factor (see \cite{kass_raftery:1995} for a review). 
 \color{blue} First, e-values are well-suited to control the false discovery rate (FDR) in multiple comparisons, and in situations where one tests many hypotheses they can have higher statistical power than Benjamini-Yekutieli p-value adjustments \citep{wang_ruodu:2022,benjamini:2001}. There are also settings where the power can be lower, as we discuss here. Second, e-values enable anytime-valid inference, which allows accumulating evidence across multiple datasets and making decisions sequentially, based on the evidence accumulated at any given point in time. %Universal inference e-values are a type of e-value which (as the name suggests) can be applied to any setting, including those where test statistics follow an unknown distribution and hence p-values are not applicable.
-Third, e-values allow combining evidence across hypotheses, for example on the effect of a treatment across multiple outcomes, or on its effect in multiple sub-populations. In summary, e-values give the researcher a fair amount of flexibility for testing hypothesis while preserving statistical validity, and both issues are relevant for multiverse analysis. \color{black}
+Third, e-values allow combining evidence across hypotheses, for example on the effect of a treatment across multiple outcomes, or on its effect in multiple sub-populations. In summary, e-values give the researcher a fair amount of flexibility for testing hypotheses while preserving statistical validity, and both issues are relevant for multiverse analysis. \color{black}
 For seminal papers on e-values see \cite{vovk:2021,gruenwald:2024,chugg:2026}, and for an excellent monograph see \cite{ramdas:2025}.
 %In such circumstances one may wish to control some measure of false discoveries, and it is then critical to account for the multiple comparisons being performed. This is the strategy followed in this paper. 
 To be clear, we do not argue that hypothesis testing should be preferred over descriptive analyses or confidence intervals, simply that if one wishes to test hypotheses then this should be done properly.
 
 Before proceeding, we discuss a popular alternative strategy to reporting all the performed treatment-outcome-subpopulation-dataset comparisons: focus the analysis on some summary measure across all comparisons. 
-This is the standard approach for meta-analyses in Biomedicine, where one combines the evidence for the effect of a medical treatment (or family or related treatments) across studies (typically, randomized clinical trials). 
+This is the standard approach for meta-analyses in Biomedicine, where one combines the evidence for the effect of a medical treatment (or family of related treatments) across studies (typically, randomized clinical trials). 
 Therein, it is common to account for treatment effect heterogeneity, often driven by differences in the patient population targeted by each study.
 A notable example in the Social Sciences, where randomized trials are rare, is Specification Curve Analysis (SCA, \cite{simonsohn:2020}). 
 \color{blue} SCA is a useful descriptive tool to assess whether treatment effects are heterogeneous or vary substantially across analysis specifications, or to the contrary whether they are robust to the specification. SCA can also be used for hypothesis testing: \color{black}
@@ -181,7 +181,7 @@ See \cite{semken:2022} for an in-depth discussion of issues with SCA.
 We briefly review the rich literature on FDR control for multiple testing \citep{benjamini:1995}.
 %\cite{benjamini:1995} proposed that, when conducting many statistical tests, one should use procedures that guarantee controlling the FDR below a user pre-specified level $\alpha$. 
 The FDR is the expected proportion of false positives among the hypotheses that are claimed as statistically significant.
-\cite{benjamini:1995} proposed a p-value adjustment procedure that controls the FDR under the assumption that the tests are independent, \color{blue} and Benjamini-Yekutieli (BY) \cite{benjamini:2001} a variation that allows an arbitrary dependence structure between the tests. \color{black}
+\cite{benjamini:1995} proposed a p-value adjustment procedure that controls the FDR under the assumption that the tests are independent, \color{blue} and Benjamini-Yekutieli (BY, \cite{benjamini:2001}) a variation that allows an arbitrary dependence structure between the tests. \color{black}
 A large body of subsequent work extended the FDR framework in several directions.
 A prominent example are the q-values of~\cite{storey:2003}.
 Analogously to p-values controlling the expected number of false discoveries, q-values control the expected positive FDR, that is the expected fraction of false discoveries, conditional on $\geq 1$ discoveries being reported.
@@ -215,7 +215,7 @@ Consider a setting with $L$ outcomes, $p_x$ treatments and $p_z$ control covaria
 \color{blue} Our setup extends directly to situations where the outcomes are recorded across multiple datasets, each with its own sample size and set of covariates, but we focus on the common $n$ and $(p_x, p_z)$ for simplicity.  \color{black}
 Let $y^{(l)} \in \mathbb{R}^n$ for $l=1,\ldots,L$ be the observed outcomes,
 $X$ the $n \times p_x$ matrix and $Z$ the $n \times p_z$ with the treatment and control covariates (respectively),
-and $G$ a $n \times p_g$ matrix enconding the subgroup information (if one is not interested in subgroups, then $G$ is omitted).
+and $G$ a $n \times p_g$ matrix encoding the subgroup information (if one is not interested in subgroups, then $G$ is omitted).
 Let $x_i$, $z_i$ and $g_i$ be the $i^{th}$ row in $X$, $Z$ and $G$ respectively.
 Throughout, we denote expectations by $\mathbb E$, probabilities by $\mathbb P$, and by $\mathbb E_P$ and $\mathbb P_P$ expectations and probabilities when data are generated by a distribution $P$.
 Further, we denote by $p$ the density (or probability mass) function associated to a distribution $P$, and by $q$ that for a distribution $Q$.
@@ -246,7 +246,7 @@ for $k=1,\ldots,p_g$, which implies that
  \sum_{i=1}^n g_{ik}= n_k (1-\rho_k) + (n - n_k) (- \rho_k)= n_k \frac{n - n_k}{n} - (n-n_k) \frac{n_k}{n} = 0.
 \nonumber
 \end{align}
-Intuitively, our coding ensures that the $g_{ik}$'s are orthogonal to the intercept, which as shown below allows to interpret $\beta_j^{(l)}$ as an average measure of association and the terms $g_i^T \delta_j^{(l)}$ as deviations from that average. Specifically,
+Intuitively, our coding ensures that the $g_{ik}$'s are orthogonal to the intercept, which as shown below allows interpreting $\beta_j^{(l)}$ as an average measure of association and the terms $g_i^T \delta_j^{(l)}$ as deviations from that average. Specifically,
 \color{black} we define the effect of treatment $j$ on outcome $l$ for individual $i$ in subpopulation $k$ as
 \begin{align}
 \beta_{jk}^{(l)}=  \frac{\partial}{\partial x_{ij}} F(\mathbb E (y_i^{(l)} \mid x_i, z_i, g_i)) 
@@ -272,7 +272,7 @@ An alternative definition for the treatment effect to that in \eqref{eq:treatmen
 &D_i = (F^{-1})' ( \beta_0^{(l)} + z_i^T \eta_z^{(l)} + g_i^T \eta_g^{(l)} + \sum_{j=1}^{p_x} (\beta_j^{(l)} + g_i^T \delta_j^{(l)}) x_{ij} )
 \nonumber
 \end{align}
-where $(F^{-1})'$ denotes the derivative of the inverse link function $F$ in \eqref{eq:outcome_equation}.
+where $(F^{-1})'$ denotes the derivative of the inverse link function $F^{-1}$ in \eqref{eq:outcome_equation}.
 Here the effect depends on the individual's covariate values $(x_i, z_i)$, and
 testing for a treatment effect in subpopulation $g_i$ therefore corresponds to testing $\beta_j^{(l)} + g_i^T \delta_j^{(l)}=0$, as in our previous definition. If one is not interested in subpopulations and drops $g_i$ from the regression equation, then testing $
 \beta_j^{(l)}=0$ tests for a non-zero ATE, also as before.
@@ -296,14 +296,15 @@ H_{lj}: &\beta_j^{(l)}= 0, \beta_{j'}^{(l)} \neq 0 \mbox{ for } j' \neq j
 That is, the null hypothesis $H_{lj}$ is that treatment $j$ has zero effect on outcome $l$, without any restrictions on the remaining treatment effects.
 And there is a global alternative hypothesis $\overline{H}_l$, shared across all treatments, that all treatment effects are non-zero.
 We denote by $\mathcal{H}_{lj}$ the set of probability distributions such that $H_{lj}$ holds, and by $\overline{\mathcal{H}}_l$ the set where \color{blue} none of the $H_{lj}$'s hold (that is, $\overline{\mathcal{H}}_l$ is the complement of $\bigcup_{j=1}^{p_x} \mathcal{H}_{lj}$). \color{black}
-If one is also interested in testing the effect within subpopulations, there are $L p_x p_g$ further tests corresponding to $H_{ljk}: \beta_{jk}^{(l)}=0$ for  $l=1,\ldots,L$, $j=1,\ldots,p$ and $k=1,\ldots,p_g$.
+If one is also interested in testing the effect within subpopulations, there are $L p_x p_g$ further tests corresponding to $H_{ljk}: \beta_{jk}^{(l)}=0$ for  $l=1,\ldots,L$, $j=1,\ldots,p_x$ and $k=1,\ldots,p_g$.
 To ease notation we drop the subscript $k$ in the exposition below, that is we describe the case where there are no subpopulations, but our framework remains readily applicable when sub-populations are also of interest.
 
 Although not stated explicitly, none of the remaining parameters in $\theta^{(l)}$ are assumed to be zero, neither under the null nor the alternative.
 In particular, the control covariates effects $\eta_z$ are always assumed to be non-zero.
-This is contrast to SCA \citep{simonsohn:2020}, %or its Bayesian counterpart \citep{semken:2022}, 
+This is in contrast to SCA \citep{simonsohn:2020}, %or its Bayesian counterpart \citep{semken:2022}, 
 %where one also considers covariate subsets.
-which as discussed in Section~\ref{sec:intro} computes a median over subsets of control covariates that has no statistical interpretation. 
+which as discussed %in Section~\ref{sec:intro} 
+computes a median over subsets of control covariates that has no statistical interpretation. 
 %Its Bayesian counterpart computes a weighted average where weights are given by posterior model probabilities, which as $n \to \infty$ converges to performing inference under a model that includes only the controls that have non-zero effects.
 %While this implies an asymptotic gain in statistical power, one does not obtain strict type I error control for finite $n$.
 %Hence our strategy here of including all controls, as an alternative that is more conservative but strictly controls false positives.
@@ -313,7 +314,7 @@ that one has excluded colliders and mediators that would lead to identifying a d
 Under such assumption, the main issue is that some of the controls may not be needed because they truly have no effect on the outcome, given the other covariates. Such controls are called instruments in causal inference.
 Since including instruments in the outcome equation can lead to substantial variance inflation (for example, see \cite{papaspiliopoulos:2026}), one may attempt to exclude them, as was done in the Bayesian SCA of \cite{semken:2022}.
 Specifically, \color{black} Bayesian SCA computes a weighted average where weights are given by posterior model probabilities, which as $n \to \infty$ converges to performing inference under a model that includes only the controls that have non-zero effects (under mild conditions).
-\color{blue} While such an strategy leads to power gains as $n \to \infty$, for finite $n$ one can make mistakes in removing controls that are truly associated to the outcome (called confounders in causal inference), and hence one does not get exact type I error control. To avoid these issues, here we include all controls, guaranteeing that no confounders are omitted.
+\color{blue} While such a strategy leads to power gains as $n \to \infty$, for finite $n$ one can make mistakes in removing controls that are truly associated to the outcome (called confounders in causal inference), and hence one does not get exact type I error control. To avoid these issues, here we include all controls, guaranteeing that no confounders are omitted.
 
 In causal inference, in the rare situation where one knows the causal mechanism linking the treatment and outcome, specified by a directed acyclic graph, \cite{henckel:2022} showed how to obtain the optimal set of control covariates. %, which in particular excludes instruments and colliders. 
 Briefly, one should only include as controls the parents of outcome and the parents of any mediators, excluding mediators and descendants of mediators.
@@ -375,32 +376,33 @@ and in Section~\ref{ssec:fdr_control} methods for FDR control.
 \subsection{Defining e-variables}
 \label{ssec:define_evariables}
 
-There are many ways to define valid e-variables. While the Markov inequality guarantees type I error control for all e-variables, their statistical power may vary greatly. Efforts have been made to define e-variables that accumulate evidence against the null as fast as possible. Such optimality is usually defined in terms of maximizing $\mathbb E_Q [\ln E_{lj}]$, where $Q \in \overline{\mathcal{H}}_l$ is a distribution within the alternative hypothesis. 
-One possible definition of optimality is the so-called numeraire (\cite{ramdas:2025}, Chapter 6), an e-variable $E_{lj}^*$ that is defined by $E_{lj}/E_{lj}^*$ having expectation $\leq 1$ under the alternative, where $E_{lj}$ is any other e-variable. 
-Another possible definition by \cite{gruenwald:2024} uses a worst-case optimality criterion called GROW.
-When testing a point null hypothesis versus a point null alternative, both definitions return the likelihood-ratio test as the optimal e-variable. This is not applicable to our setting, where the null hypothesis $\mathcal{H}_{lj}$ contains infinitely many distributions indexed by $\theta^{(l)}$, and so does the alternative $\overline{\mathcal{H}}_l$.
+There are many ways to define valid e-variables. While the Markov inequality guarantees type I error control for all, their statistical power may vary greatly. Efforts have been made to define e-variables that accumulate evidence against the null as fast as possible, typically by maximizing $\mathbb E_Q [\ln E_{lj}]$, where $Q \in \overline{\mathcal{H}}_l$ is a distribution within the alternative hypothesis. 
+One possible definition of optimality is the so-called numeraire (\cite{ramdas:2025}, Chapter 6), an e-variable $E_{lj}^*$ such that $\mathbb E_Q [ E_{lj}/E_{lj}^*] \leq 1$ under the alternative, where $E_{lj}$ is any other e-variable. 
+Another definition by \cite{gruenwald:2024} uses a worst-case optimality criterion called GROW.
+When testing a point null hypothesis versus a point null alternative, both definitions return the likelihood-ratio as the optimal e-variable. This is not applicable to our setting, where the null hypothesis $\mathcal{H}_{lj}$ contains infinitely many distributions indexed by $\theta^{(l)}$, and so does the alternative $\overline{\mathcal{H}}_l$.
 In such more general settings, obtaining either the numeraire or the GROW-optimal e-variable is related to so-called reverse information projections (RIP), and it is a challenging task.
 
 We review next some practical alternatives applicable to our generalized linear model \eqref{eq:outcome_equation}:
 universal mixture e-variables, soft-rank e-variables and p-to-e calibration.
-Universal inference \citep{wasserman:2020} is a framework  %The approach is practical, in that it is easy to implement and can be used in arbitrarily complex settings, the downside being that its power is dominated by that of the numeraire (\cite{ramdas:2025}, Chapter 6.5). 
+Universal inference \citep{wasserman:2020} %The approach is practical, in that it is easy to implement and can be used in arbitrarily complex settings, the downside being that its power is dominated by that of the numeraire (\cite{ramdas:2025}, Chapter 6.5). 
 %The original approach of \cite{wasserman:2020} uses split likelihood-ratio e-variables. 
-where one splits the observed data $y^{(l)}=(y_0^{(l)},y_1^{(l)})$, and $y_0^{(l)}$ is assumed independent from $y_1^{(l)}$. One then obtains the maximum likelihood estimate (MLE) for the density function under the null $\hat{p}_{lj} \in \mathcal{H}_{lj}$ using only $y_0^{(l)}$, that under the alternative $\hat{q}_l$ using only $y_1^{(l)}$, and the split likelihood-ratio e-variable is defined as $E_{lj}= \hat{q}_l(y_0^{(l)}) / \hat{p}_{lj}(y_0^{(l)})$ \citep{ramdas:2026}.
-Universal mixture e-variables are a variation discussed in \cite{ramdas:2025} (Chapter 5.2) that avoids using arbitrary data splits and assuming independence, by considering a hybrid of frequentist and Bayesian hypothesis tests.
+splits the observed data $y^{(l)}=(y_0^{(l)},y_1^{(l)})$, and $y_0^{(l)}$ is assumed independent from $y_1^{(l)}$. One then obtains the maximum likelihood estimate (MLE) for the density function under the null $\hat{p}_{lj} \in \mathcal{H}_{lj}$ using only $y_0^{(l)}$, that under the alternative $\hat{q}_l$ using only $y_1^{(l)}$, and obtains the split likelihood-ratio e-variable $E_{lj}= \hat{q}_l(y_0^{(l)}) / \hat{p}_{lj}(y_0^{(l)})$ \citep{ramdas:2026}.
+Universal mixture e-variables are a variation (\cite{ramdas:2025}, Chapter 5.2) that avoids arbitrary data splits and assuming independence, by considering a hybrid of frequentist and Bayesian hypothesis tests.
 Specifically, let $\hat{p}_{lj} \in \mathcal{H}_{lj}$ be the MLE under the null, now using the full data $y^{(l)}$. Define
 \begin{align}
-E^{um}_{lj}= \frac{q_l(y^{(l)})}{\hat{p}_{lj}(y^{(l)})},
+E^{um}_{lj}= \frac{q_l(y^{(l)})}{\hat{p}_{lj}(y^{(l)})};
+\qquad  q_l(y)= \int p(y \mid \theta^{(l)}) p(\theta^{(l)} \mid \overline{H}_l) d\theta_l
 \label{eq:univ_evalue_mixture}
 \end{align}
-where
-\begin{align}
- q_l(y)= \int p(y \mid \theta^{(l)}) p(\theta^{(l)} \mid \overline{H}_l) d\theta_l
-\nonumber
-\end{align}
-is the marginal likelihood with respect to a prior density $p(\theta^{(l)} \mid \overline{H}_l)$ that places full support on the alternative %, that is such that $P(y \mid \theta_{lj}) \not\in \mathcal{H}_{lj}$ with prior probability 1  
+%where
+%\begin{align}
+% q_l(y)= \int p(y \mid \theta^{(l)}) p(\theta^{(l)} \mid \overline{H}_l) d\theta_l
+%\nonumber
+%\end{align}
+where $q_l(y)$ is the marginal likelihood with respect to a prior density $p(\theta^{(l)} \mid \overline{H}_l)$ that places full support on the alternative %, that is such that $P(y \mid \theta_{lj}) \not\in \mathcal{H}_{lj}$ with prior probability 1  
 (i.e., such that the prior probability that $\theta_j^{(l)} \neq 0$ is 1).
-$E_{lj}$ is an e-variable for any choice of $p(\theta_j^{(l)} \mid \overline{H}_l)$.
-Since $\hat{p}_{lj}$ is the MLE under $\mathcal{H}_{jl}$, by definition we have that $p(y^{(l)}) \leq \hat{p}_{lj}(y^{(l)})$ for any $P \in \mathcal{H}_{lj}$, therefore
+$E_{lj}$ is an e-variable for any choice of $p(\theta^{(l)} \mid \overline{H}_l)$.
+Since $\hat{p}_{lj}$ is the MLE under $\mathcal{H}_{lj}$, by definition we have that $p(y^{(l)}) \leq \hat{p}_{lj}(y^{(l)})$ for any $P \in \mathcal{H}_{lj}$, therefore
 \begin{align}
  \mathbb E_{P} \left( E_{lj} \right)=
 \int \frac{q_l(y^{(l)})}{\hat{p}_{lj}(y^{(l)})} p(y^{(l)}) dy^{(l)}
@@ -408,62 +410,59 @@ Since $\hat{p}_{lj}$ is the MLE under $\mathcal{H}_{jl}$, by definition we have 
 \nonumber
 \end{align}
 In our framework~\eqref{eq:outcome_equation}, one may consider Zellner's unit information prior \citep{zellner:1986}, a classical default with tight connections to the Bayesian information criterion \citep{schwarz:1978}.
-Specifically, let $W=(X, Z)$ be the design matrix associated to the regression equation in~\eqref{eq:outcome_equation} (if subpopulations are of interest, then subgroups $G$ and interaction terms $GX$ are also included in $W$).
+Specifically, let $W=(X, Z)$ be the design matrix associated to the regression in~\eqref{eq:outcome_equation} (if subpopulations are of interest, then subgroups $G$ and interaction terms $GX$ are also included in $W$).
 Zellner's unit information prior is
 \begin{align}
 p(\theta^{(l)} \color{blue} \mid \sigma_l^2, \overline{H}_l) \color{black} = N(\theta^{(l)}; 0, n \sigma_l^2 (W^T W)^{-1}),
 \label{eq:uip}
 \end{align}
 where $\sigma_l^2 > 0$ is the GLM dispersion parameter associated to $y^{(l)}$.
-\color{blue} For some models such as logistic or Poisson regression $\sigma_l=1$ is fixed, while in others such as linear regression it is unknown and one must also set a prior on it, for example a minimally informative $\sigma_l^2 \sim \mbox{InvGamma}(0.01/2, 0.01/2)$. The interpretation that \eqref{eq:uip} contains as much Fisher information as a sample of size 1 only holds exactly in linear regression. For other GLMs the Fisher information is $W^T D(\theta_0) W$, where $D(\theta_0)$ is a diagonal matrix that depends on the data-generating $\theta_0$. Given that $\theta_0$ is unknown, we use $W^T W$ as a simple proxy. Another simple alternative is to use $W^T D(0) W$ \citep{sabanes:2011}. \color{black}
-Our choice assumes that $W^T W$ is invertible, as is the case in our examples here, otherwise an alternative default is to replace $W^TW$ by $\mbox{diag}(W^T W)$. Expression~\eqref{eq:univ_evalue_mixture} requires obtaining an MLE for the $L p_x$ alternative hypotheses, which can be done efficiently and in parallel using any suitable optimization algorithm.
+\color{blue} For some models such as logistic or Poisson regression $\sigma_l=1$ is fixed, while in others such as linear regression $\sigma_l$ is unknown and sets a prior on it, for example a minimally informative $\sigma_l^2 \sim \mbox{InvGamma}(0.01/2, 0.01/2)$. The interpretation that \eqref{eq:uip} contains as much Fisher information as a sample of size 1 only holds exactly in linear regression. For other GLMs the Fisher information is $W^T D(\theta_0) W$, where $D(\theta_0)$ is a diagonal matrix that depends on the data-generating $\theta_0$. Since $\theta_0$ is unknown, we use $W^T W$ as a simple proxy. Another simple alternative is to use $W^T D(0) W$ \citep{sabanes:2011}. \color{black}
+Our choice assumes that $W^T W$ is invertible, %as is the case in our examples here, 
+otherwise an alternative is to replace $W^TW$ by $\mbox{diag}(W^T W)$. Expression~\eqref{eq:univ_evalue_mixture} requires obtaining an MLE for the $L p_x$ alternative hypotheses, which can be done in parallel using any suitable optimization algorithm.
 It also requires obtaining $L$ marginal likelihoods $q_l(y)$, one for each outcome.
 In the linear regression case where $y^{(l)} \sim N(W \theta^{(l)}, \sigma_l^2 I)$, $q_l$ has a closed-form.
 Specifically, if one sets an inverse Gamma prior $\sigma_l^2 \sim \mbox{IG}(a/2,\color{blue} b/2 \color{black})$, then
 \begin{align}
  \frac{q_l(y^{(l)})}{\hat{p}_{lj}(y^{(l)})}= 
 \frac{\color{blue} b^{a/2} \color{black} \Gamma(\frac{n+a}{2})}{(n + 1)^{d/2} \Gamma(a/2)}
-\frac{(2 e/\hat{\sigma}_l^2)^{\frac{n}{2}}}{\left( l+ \| y^{(l)} \|^2 - \frac{n}{n+1} (\hat{\theta}^{(l)})^T W^T W \hat{\theta}^{(l)} \right)^{\frac{n + a}{2}}}
+\frac{(2 e/\hat{\sigma}_{lj}^2)^{\frac{n}{2}}}{\left( \color{blue} b \color{black} + \| y^{(l)} \|^2 - \frac{n}{n+1} (\hat{\theta}^{(l)})^T W^T W \hat{\theta}^{(l)} \right)^{\frac{n + a}{2}}}
 \nonumber
 \end{align}
-where $\| \cdot \|^2$ is the squared Euclidean norm, $d=\mbox{dim}(\theta^{(l)})$, $\hat{\theta}^{(l)}= (W^T W)^{-1} W^T y^{(l)}$ is the least-squares estimator and $\hat{\sigma}_l^2= n^{-1}(\| y^{(l)} \|^2 - \| W \hat{\theta}^{(l)} \|^2)$ the MLE for the error variance.
-Outside of linear regression numerical integration methods must be used and, as long as the number of outcomes $L$ is not too large, this can also be done quickly (and in parallel).
-One may approximate $q_l$ using Laplace approximations, which is very fast as it requires a single optimization exercise for each outcome, and is very accurate as $n$ grows (\cite{kass:1990}, \cite{rossell:2021b} Lemma S3).
+where $\| \cdot \|^2$ is the squared Euclidean norm, $d=\mbox{dim}(\theta^{(l)})$, $\hat{\theta}^{(l)}= (W^T W)^{-1} W^T y^{(l)}$ is the least-squares estimator and $\hat{\sigma}_{lj}^2$ the MLE for the error variance under the null $H_{lj}$.
+Outside of linear regression numerical integration methods must be used and, as long as the number of outcomes $L$ is not too large, this can be done quickly (and in parallel).
+One may also use Laplace approximations to $q_l$, which requires a single optimization for each outcome, and is very accurate as $n$ grows (\cite{kass:1990}, \cite{rossell:2021b} Lemma S3).
 
-A second possible strategy is to use soft-rank e-variables \citep{koning:2023}. 
-These are typically based on permutation exercises akin to those used to obtain permutation-based p-values, therefore they are more computationally-intensive but as a positive aspect they are more reliable when our statistical model in \eqref{eq:outcome_equation} is misspecified (e.g., covariate effects are truly non-linear, errors are heteroskedastic, \color{blue} or the link function is misspecified\color{black}).
+A second strategy is to use soft-rank e-variables \citep{koning:2023}. 
+These are typically based on permutations akin to those used to obtain permutation-based p-values, therefore they are more computationally-intensive but as a positive aspect they are more reliable when our statistical model in \eqref{eq:outcome_equation} is misspecified (e.g., truly non-linear covariate effects, heteroskedastic errors, \color{blue} or a misspecified link function \color{black}).
 Let $T_0 \geq 0$ be a test statistic for the null hypothesis of interest, and let $T_1,\ldots,T_B$ be the realization of $B$ test statistics that are exchangeable with $T_0$ under the null. The soft-rank e-variable is 
 \begin{align}
   E^{sr} \,=\,\frac{B T_0}{\sum_{b=1}^{B}T_b}.
 \end{align}
 %The assumed exchangeability guarantees that $E^{sr}$ is indeed an e-variable. 
-In generalized linear models, %~\eqref{eq:outcome_equation}, 
-$T_0$ can be the likelihood ratio associated to \eqref{eq:test},
-\begin{equation}\label{eq:lrt}
-  T_0=\frac{\hat{q}_l(y^{(l)})}{ \hat{p}_{lj}(y^{(l)})}
-\end{equation}
-where recall that $\hat{p}_{lj}$ is the MLE for the density function under the null hypothesis $H_{lj}$, and $\hat{q}_l$ that under the alternative. 
-The exchangeable likelihood ratio test statistics $T_1,\ldots,T_B$ can be obtained using permutations. 
+In GLMs, %~\eqref{eq:outcome_equation}, 
+one can use the likelihood ratio $T_0=\hat{q}_l(y^{(l)}) / \hat{p}_{lj}(y^{(l)})$
+associated to \eqref{eq:test},
+where recall that $\hat{p}_{lj}$ is the MLE for the density under the null $H_{lj}$, and $\hat{q}_l$ that under the alternative. 
+The exchangeable test statistics $T_1,\ldots,T_B$ can be obtained using permutations. 
 Let $y^{(l,b)}$ be a permuted version of $y^{(l)}$ such that the null hypothesis $H_{lj}$ holds, and define
-\[T_b=\frac{\hat{q}^{b}_l(y^{(l,b)})}{ \hat{p}^b_{lj}(y^{(l,b)})}\] 
-where $\hat{p}^b_{lj}$ are the MLEs under the null and alternative hypotheses respectively, computed on the permuted dataset $b$. We remark that although we denote permutations by $y^{(l,b)}$ for simplicity, permutations actually typically affect covariate values rather than the outcome. For example, in our simulations, permutations are obtained by first regressing the treatment of interest on all other covariates, permuting the residuals from such regression, and defining a synthetic treatment given by the expected value given other covariates plus a permuted residual. In such a permutation exercise, the outcome is conditionally independent from the treatment given other covariates, and therefore $T_0$ is exchangeable with $T_1,\ldots,T_B$ when $H_{lj}$ holds.
+$T_b=\hat{q}^{b}_l(y^{(l,b)}) / \hat{p}^b_{lj}(y^{(l,b)})$
+where $\hat{p}^b_{lj}$ and $\hat{q}^{b}$ are the MLEs under the null and alternative hypotheses respectively, computed on the permuted dataset $b$. Although we denote permutations by $y^{(l,b)}$ for simplicity, permutations typically affect covariate values rather than the outcome. For example, in our simulations, permutations are obtained by first regressing the treatment of interest on all other covariates, permuting the residuals from such regression, and defining a synthetic treatment given by the expected value given other covariates plus a permuted residual. In such a permutation, the outcome is conditionally independent from the treatment given other covariates, hence $T_0$ is exchangeable with $T_1,\ldots,T_B$ under $H_{lj}$.
 
 The third and final option that we discuss here to obtain an e-variable is to use so-called p-to-e calibrators \cite{ramdas:2025}, which convert p-values into e-values. Let $\pi_{lj}$ be a p-value for the null hypothesis $H_{lj}$ in \eqref{eq:test}, two popular calibrators are
 \begin{equation}
-  E^{c1}(\pi_{lj})=\int_0^1 \kappa \pi_{lj}^{\kappa-1} \mathrm{~d} \kappa=\frac{1-\pi_{lj}+\pi_{lj} \ln \pi_{lj}}{\pi_{lj}(\ln \pi_{lj})^2},
+  E^{c1}(\pi_{lj})=\int_0^1 \kappa \pi_{lj}^{\kappa-1} \mathrm{~d} \kappa=\frac{1-\pi_{lj}+\pi_{lj} \ln \pi_{lj}}{\pi_{lj}(\ln \pi_{lj})^2};
+\qquad   E^{c2}(\pi_{lj})=\pi_{lj}^{-1/2} -1.
 \label{eq:calibrator1}
 \end{equation}
-which uses a mixture over $\kappa\in(0,1)$ of the calibrator function proposed in \cite{shafer:2011}, and
-\begin{equation}
-  E^{c2}(\pi_{lj})=\pi_{lj}^{-1/2} -1.
-\label{eq:calibrator2}
-\end{equation}
-
-We refer to \eqref{eq:calibrator1} as the mixture calibrator and to \eqref{eq:calibrator2} as the inverse root calibrator.
-The family of p-to-e calibrators is much richer, with no single calibrator shown to uniformly outperform all others. See \cite{ramdas:2025} (Chapter 2) for a review. In our setting we may take $\pi_{lj}$ to be the likelihood ratio test p-value for~\eqref{eq:test}. % with statistic~\eqref{eq:lrt}. 
-A theoretical caveat is that, outside of the Gaussian family, most implementations of the test rely on the chi-square asymptotic distribution of the likelihood ratio test. Since such a p-value is not exact for finite $n$, neither is the resulting calibrated e-value.
+We refer to $E^{c1}$ as the mixture calibrator,
+as it uses a mixture over $\kappa\in(0,1)$ of the calibrator by \cite{shafer:2011}, 
+and to $E^{c2}$ as the inverse root calibrator.
+The family of p-to-e calibrators is much richer, with no single calibrator uniformly outperforming all others. See \cite{ramdas:2025} (Chapter 2) for a review. We take $\pi_{lj}$ to be the likelihood ratio test p-value for~\eqref{eq:test}. % with statistic~\eqref{eq:lrt}. 
+A theoretical caveat is that, outside of the Gaussian family, most implementations of $\pi_{lj}$ rely on an asymptotic chi-square approximation. % distribution of the likelihood ratio test. 
+Since such p-value is not exact for finite $n$, neither is the calibrated e-value.
 %This is the case of the p-value output by R function \texttt{anova} from the \texttt{stats} package that we use in our simulations and application.
-However, in our simulations such e-values controlled the type I error adequately, for moderately large $n$.
+However, in our simulations \eqref{eq:calibrator1} controlled the type I error adequately, for moderately large $n$.
 
 
 
@@ -471,15 +470,15 @@ However, in our simulations such e-values controlled the type I error adequately
 \label{ssec:fdr_control}
 
 \color{blue}
-In this section we first review strategies to control the FDR with e-variables, and next compare them with BY p-value adjustment \citep{benjamini:2001}, which also controls FDR under arbitrary dependences between the tests.
+We first review strategies to control the FDR with e-variables, and next compare them with BY p-value adjustment \citep{benjamini:2001}, which also controls FDR under arbitrary dependences between the tests.
 \color{black}
 For e-variables, a simple strategy to control the FDR below any user-specified $\alpha$ is the e-BH procedure of \cite{wang_ruodu:2022}. An alternative that strictly dominates e-BH in terms of power is the closed e-BH procedure (\cite{ramdas:2025}, Chapter 9.6), %denoted by $\overline{\text{e-BH}}$, 
 albeit the method and computations are slightly more involved.
 The e-BH procedure proceeds as follows.
-Let $e_{lj}$ be the e-value, that is the observed value of the e-variable $E_{lj}$, for $l=1,\ldots,L$ and $j=1,\ldots,p_x$, and let $K= L p_x$ be the number of hypotheses being tested.
+Let $e_{lj}$ be the e-value, that is the observed value of the e-variable $E_{lj}$, for $l=1,\ldots,L$ and $j=1,\ldots,p_x$, and let $K= L p_x$ be the number of hypothesis tests.
 Let $e_{[k]}$ be the $k^{th}$ order statistic of $e_{lj}$ across all $(l,j)$, sorted from largest to smallest. The e-BH procedure at level $\alpha$ rejects all hypotheses with the $k^*$ largest e-values, where
 \begin{align}
- k^*= \max \left\{ k \in \{1, \ldots, L p_x \} : \frac{k e_{[k]}}{K p_x} \geq \frac{1}{\alpha}  \right\},
+ k^*= \max \left\{ k \in \{1, \ldots, L p_x \} : \frac{k e_{[k]}}{K} \geq \frac{1}{\alpha}  \right\},
 \nonumber
 \end{align}
 with the convention that $\max \emptyset = 0$.
@@ -498,16 +497,16 @@ $\bar k= \max \{k \geq 0: R_k \in C_\alpha \}$ and
 \end{align}
 where $\mbox{FDP}_A(R)= |A \cap R|/\max\{|R|, 1\}$ is the false discovery proportion associated to rejecting the hypotheses in $R$, if $A$ were the subset of truly null hypotheses.
 In words, $R_{\bar k}$ is such that the average of the e-values over any other subset $A$ exceeds $\mbox{FDP}_A(R)/\alpha$.
-closed e-BH %controls the FDR at level $\alpha$, and 
+Closed e-BH %controls the FDR at level $\alpha$, and 
 rejects at least as many hypothesis as e-BH.
 However, finding $R_{\bar k}$ requires order $K^3$ operations, whereas e-BH only requires $K$ operations.
 
 
 \color{blue}
-We now compare these procedures with BY, which is based on p-values rather than e-variables.
-If one is solely interested in FDR control, whether e-variable procedures are preferable to BY or not depends entirely on their statistical power.
+We now compare these procedures with BY, which uses p-values rather than e-variables.
+If one is solely interested in FDR control, whether e-variables are preferable to BY or not depends on their statistical power.
 Current evidence suggests that no approach uniformly dominates the other.
-For example, \cite{wang_ruodu:2022} showed that e-BH can have higher power than BY in certain settings and lower on others, depending on how the e-variables are obtained and on their distribution.
+\cite{wang_ruodu:2022} showed that e-BH can have higher power than BY in certain settings and lower on others, depending on how the e-variables are obtained and on their distribution.
 To gain some intuition, let $\pi_{[k]}$ be the $k^{th}$ ordered p-value.
 BY rejects the largest $k$ such that
 \begin{align}
@@ -520,7 +519,7 @@ $
 (1 / e_{[k]}) \leq \alpha k/ K.
 $
 
-There are therefore two issues driving how these two procedures behave. 
+There are therefore two issues driving these two procedures.
 First, as pointed out by \cite{wang_ruodu:2022}, e-BH avoids the $\ln(K)$ term in the denominator, hence the threshold scales better as $K$ grows. 
 Second, for any fixed $K$ the relative powers depend on the magnitude of $1/e_{[k]}$ versus that of $\pi_{[k]}$. For example, for the mixture calibrator e-variable (which had a fairly competitive power in our experiments), we have
 \begin{align}
@@ -533,11 +532,11 @@ Hence and roughly speaking, for small $\pi_{[k]}$, applying e-BH to the mixture 
  \pi_{[k]} (\ln \pi_{[k]})^2 \leq \frac{\alpha k}{K}.
 \nonumber
 \end{align}
-Therefore, if $(\ln \pi_{[k]})^2 > \ln(K) + 0.577$ then one expects BY to have higher power than e-BH, and otherwise e-BH to have higher power. Note however that the rejected hypotheses are driven by the largest $k$ satisfying these thresholds, hence the power of these procedures is not driven by the most extreme e-variables / p-values.
-Recall also closed e-BH has higher power than e-BH, though in our experiments both delivered almost identical results. 
+Therefore, if $(\ln \pi_{[k]})^2 > \ln(K) + 0.577$ then one expects BY to have higher power than e-BH, and otherwise to have lower power. Note that the rejected hypotheses are driven by the largest $k$ satisfying these thresholds, hence power is not driven by the most extreme e-variables / p-values.
+Recall also that closed e-BH has higher power than e-BH, though in our experiments both delivered almost identical results. 
 
 
-%Another consideration is that, beyond power comparisons, there are situations where e-variables can have appealing properties. One such property that can be relevant for multiverse analysis is evidence aggregation over various hypotheses. Suppose that one considers a set $A$ of related hypotheses (such as the effect of a treatment on multiple related outcomes), one can obtain an overall e-variable $E_A$ by aggregating the e-variables from the individual hypotheses. A simple such choice is defining the overall e-variable as the average (or weighted average) of the e-variables for the individual hypotheses. If all the hypotheses in $A$ are true, then $\mathbb E[E_A] = \sum_{k \in A} \mathbb E[E_{[k]}] / |A| \leq 1$. This can be used to test the intersection null hypothesis, that is that all null hypotheses in $A$ are true.
+%Another consideration is that, beyond power comparisons, there are situations where e-variables can have appealing properties. One such property that can be relevant for multiverse analysis is evidence aggregation over various hypotheses. Suppose that one considers a set $A$ of related hypotheses (such as the effect of a treatment on multiple related outcomes), one can obtain an overall e-variable $E_A$ by aggregating the e-variables from the individual hypotheses. A simple such choice is defining the overall e-variable as the average (or weighted average) of the e-variables for the individual hypotheses. 
 
 %Another property, albeit less relevant to standard multiverse applications, is the anytime validity of e-variables. This is useful in sequential settings where one decides to continue or stop experimentation based on the data that was observed so far, in a manner that was not pre-defined in advance. In such settings, p-values cannot be calibrated to control type I error, whereas e-variables continue to be valid, provided that they are constructed to satisfy certain martingale properties. Although we are not aware of applications that have made such uses for multiverse analysis, one could consider a setting where a multiverse analysis is conducted using an available dataset, and based on those findings one decides to gather additional data to gain more information on some of the specific treatments or outcomes. Assuming the additional data to be independent from the previous data, one easily define e-variables that combine the evidence across both datasets, for example by taking the products of the e-variables obtained in each set. 
 
@@ -549,12 +548,12 @@ As a word of caution, in sequential settings where one decides to observe more d
 \label{sec:simulation}
 
 \color{blue}
-Since there are several strategies to define e-variables (Section \ref{ssec:define_evariables}), we first conduct in Section \ref{ssec:simstudy_evalues} a simulation exercise to compare their statistical powers, in the context of single-outcome linear and logistic regressions, with multiple treatments and control covariates.
-Subsequently, in Section \ref{ssec:simulation_multiverse} we extend the simulations to a multiverse setting where one considers several outcomes, focusing on the two most powerful e-values found in Section \ref{ssec:simstudy_evalues}. We also compare their power to that of BY p-value adjustment.
+Since there are several strategies to define e-variables (Section \ref{ssec:define_evariables}), we first compare in Section \ref{ssec:simstudy_evalues} their statistical powers via simulations in single-outcome linear and logistic regressions, featuring multiple treatments and controls.
+In Section \ref{ssec:simulation_multiverse} we extend the simulations to a multiverse setting with several outcomes, focusing on the two most powerful e-values found in Section \ref{ssec:simstudy_evalues}, and compare them to BY p-value adjustment.
 \color{black}
 
 
-\subsection{Comparing e-variable methods}\label{ssec:simstudy_evalues}
+\subsection{Comparing e-variables}\label{ssec:simstudy_evalues}
 
 \begin{figure}[ht]
 \begin{tabular}{cc}
@@ -583,12 +582,7 @@ n    & \multicolumn{2}{c|}{$E^{um}$} & \multicolumn{2}{c|}{$E^{sr}$}& \multicolu
 \end{table}
 
 
-We assess the type I error control and power of the four strategies to obtain e-values from Section \ref{ssec:define_evariables}: universal mixture and soft-rank e-values and the mixture and inverse root calibrators in \eqref{eq:calibrator1}-\eqref{eq:calibrator2}. We run a simulation study in Gaussian linear regression and in logistic regression. We considered sample sizes $n$ ranging from 100 to 10,000 and 10 covariates. The covariates were generated from a zero-mean multivariate Gaussian with pairwise correlations $0.5$. Covariates were scaled to unit sample variance. For each family and each sample size, we simulate \color{blue} 1,000 \color{black} datasets with data-generating regression coefficients $\beta_i^*\in[0,1]$, $i=1,\ldots,10$.
-
-%\david{If there are 0 type I errors for all methods and $n$ then no need to show the table, we can just say in the text that the there were no type I errors, to save space.}
-%\david{Here and in the table caption I'd say ``proportion of type I errors'' instead of ``empirical probability''. Question: how is it possible that $E^{c2}$ rejects more null hypotheses at the $\alpha=0.01$ than at the 0.05 level? If the simulations are run on the same datasets (which would give more precise estimates when comparing methods) then this cannot possibly occur.}
-Table~\ref{tabtype1logreg} reports the proportion of type I errors over the \color{blue} 1,000 \color{black} repetitions for $n \in \{100, 500, 1000, 2000\}$ in logistic regression. All considered e-variables control the type I error below the specified significance level $\alpha$, in fact they \color{blue} were very conservative in that their type I errors were close to 0. Intuitively, the anytime-validity of e-variables implies that one can peek at the data at any moment in time, requiring one to be conservative. In Section \ref{ssec:simulation_multiverse} we assess whether this conservativeness significantly reduces statistical power relative to BY p-value adjustment, finding that the effect is fairly minor. \color{black}
-Figure~\ref{fig:simlogreg} plots the average log e-values over the 100 repetitions for $\beta_i^*\in \{0, 0.15, 0.3, 0.5\}$ in logistic regression. Recall that larger e-values indicate stronger evidence against the null hypothesis. For data-generating $\beta_i^* \neq 0$ and small $n$, the calibrated e-values $E^{c1}$ and $E^{c2}$ clearly dominate the universal mixture and soft-rank e-variables $E^{um}$ and $E^{sr}$, accumulating stronger evidence in favor of the alternative. For large $n$, the calibrated e-variable $E^{c2}$ became less competitive whereas the soft-rank e-variable $E^{sr}$ became more competitive, nearly matching the mixture calibrated e-variable $E^{c1}$ in some scenarios. 
+We assess the type I error and power of the four e-values from Section \ref{ssec:define_evariables}: universal mixture and soft-rank e-values and the mixture and inverse root calibrators in \eqref{eq:calibrator1}. We run a simulation study in linear and in logistic regression. We considered sample sizes $n \in [100, 10000]$ and 10 covariates generated from a zero-mean multivariate Gaussian with pairwise correlations $0.5$, and scaled to unit sample variance. For each sample size, we simulate \color{blue} 1,000 \color{black} datasets with data-generating regression coefficients \color{blue} $\beta^*= (0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.5, 0.75, 1)$. \color{black}
 
 
 % \begin{table}[ht]
@@ -618,10 +612,17 @@ Figure~\ref{fig:simlogreg} plots the average log e-values over the 100 repetitio
 \end{figure}
 
 
-Figure~\ref{fig:simlinreg} reports analogous results for linear regression, revealing similar findings to the logistic regression case. 
-Further, there were no type I errors in our linear regression simulations for $n\in\{100, 500, 1500, 2000\}$ and $\alpha \in \{0.01,0.05\}$. In summary, out of the assessed e-variables, we recommend the mixture calibrator $E^{c1}$ % to test the null hypotheses in \eqref{eq:test}, 
+Table~\ref{tabtype1logreg} reports the proportion of type I errors over the \color{blue} 1,000 \color{black} repetitions %for $n \in \{100, 500, 1000, 2000\}$ 
+in logistic regression. All e-variables control the type I error below the significance level $\alpha$, in fact they \color{blue} were very conservative in that they made very few type I errors. Intuitively, their anytime-validity implies that one can peek at the data at any moment in time, requiring one to be conservative. In Section \ref{ssec:simulation_multiverse} we assess whether this conservativeness significantly reduces statistical power relative to BY p-value adjustment, finding that the effect is fairly minor. \color{black}
+Figure~\ref{fig:simlogreg} plots the average log e-values %over the 100 repetitions for $\beta_i^*\in \{0, 0.15, 0.3, 0.5\}$ 
+in logistic regression. Recall that larger e-values indicate stronger evidence against the null. For data-generating $\beta_i^* \neq 0$ and small $n$, the calibrated e-values $E^{c1}$ and $E^{c2}$ clearly dominate the universal mixture and soft-rank e-variables $E^{um}$ and $E^{sr}$, accumulating stronger evidence for the alternative. For large $n$, the calibrated e-variable $E^{c2}$ became less competitive whereas the soft-rank e-variable $E^{sr}$ became more competitive, nearly matching the mixture calibrated e-variable $E^{c1}$ in some scenarios. 
+Figure~\ref{fig:simlinreg} reports analogous results for linear regression. %, revealing similar findings to the logistic regression case. 
+Here there were no type I errors. %in our linear regression simulations for $n\in\{100, 500, 1500, 2000\}$ and $\alpha \in \{0.01,0.05\}$. 
+
+In summary, %out of the assessed e-variables, 
+we recommend the mixture calibrator $E^{c1}$ % to test the null hypotheses in \eqref{eq:test}, 
 as it accrues stronger evidence for truly alternative hypotheses. % while appropriately controlling type I error. 
-We remark that such e-values are only properly calibrated when the assumed model is correct (or approximately so), otherwise permutation-based soft-rank e-variables may be preferable for being more robust to model misspecification.
+We remark that such e-values are only calibrated when the assumed model is correct, otherwise permutation-based soft-rank e-variables may be preferable for being more robust to model misspecification.
 
 \begin{table}[ht]
   \caption{\color{blue} Median computing time in seconds over 1,000 repetitions to obtain the e-values corresponding to the 10 coefficients $\beta_i$, $i=1,\ldots,10$ in linear and logistic regression \color{black}}
@@ -640,9 +641,10 @@ n    & \multicolumn{3}{c|}{linear} & \multicolumn{3}{c}{logistic} \\ \hline
 \end{table}
 
 \color{blue}
-In Table~\ref{tabtimereg}, we report the median computing time % over the 1,000 repetitions,
-to obtain the 10 e-values corresponding to $\beta_i$, $i=1,\ldots,10$, in the linear and logistic regression. We report a single time for $E^{c1}$ and $E^{c2}$ because they were computed from the same p-value. Median computing times are consistently below 1 second for the universal mixture e-variable $E^{um}$ and the calibrated e-variables $E^{c1}$ and $E^{c2}$, for each $n$. %: they are consistently below 1 second across all sample sizes in both linear and logistic regression.
-The computing times are much longer for the soft rank e-variable $E^{sr}$, reaching more than 3 minutes in logistic regression with 10,000 permutations.
+Table~\ref{tabtimereg} reports the median computing time % over the 1,000 repetitions,
+to obtain the 10 e-values corresponding to $\beta_1,\ldots,\beta_{10}$. %, in the linear and logistic regression. 
+We report a single time for $E^{c1}$ and $E^{c2}$ because they are computed from the same p-value. Computing times are consistently below 1 second for the universal mixture $E^{um}$ and the calibrated e-variables $E^{c1}$ and $E^{c2}$, %: they are consistently below 1 second across all sample sizes in both linear and logistic regression.
+and much longer for the soft rank e-variable $E^{sr}$ ($>$ 3 minutes in logistic regression using 10,000 permutations).
 
 
 
@@ -673,27 +675,27 @@ in the multiverse simulation (5 outcomes)
 \label{fig:sim_multiverse_logevid}
 \end{figure}
 
-We performed a multiverse analysis that mimics the teenager application in Section \ref{sec:teenager}, with $p_x=5$ treatments and $p_z=14$ controls, whose values were generated drawing with replacement observations from the teenager dataset.
-We considered sample sizes of $n= 1,000$ and $n=10,000$,
-a moderately-sized multiverse featuring $L=5$ outcomes and a larger multiverse with $L=20$ outcomes, leading to a total of 25 and 100 hypothesis being tested (respectively).
+We consider a setting that mimics the teenager application in Section \ref{sec:teenager}, with $p_x=5$ treatments and $p_z=14$ controls, whose values were generated drawing with replacement observations from the teenager dataset.
+We considered $n \in \{1000, 10000\}$,
+a moderately-sized multiverse featuring $L=5$ outcomes and a larger multiverse with $L=20$, leading to a total of 25 and 100 hypotheses being tested (respectively).
 
-We simulated the outcomes from linear regression models with independent standard Gaussian errors. The control covariate coefficients were $\eta_z^{(l)}= (1, 0.9, 0.8, \ldots, 0.1, 0, 0, 0, 0)$ for all outcomes $l=1,\ldots,L$. In the multiverse with $L=5$ outcomes, we set the treatment effects to
+We simulated the outcomes from linear regression models with independent standard Gaussian errors. The control covariate coefficients were $\eta_z^{(l)}= (1, 0.9, 0.8, \ldots, 0.1, 0, 0, 0, 0)$ for all outcomes. In the multiverse with $L=5$ outcomes, we set the treatment effects to
 $\beta^{(1)}= (0, 0, 0, 0, 0)$, 
 $\beta^{(2)}= (0, 0, 0.05, 0.1, 0.15)$,
 $\beta^{(3)} = (0, 0, 0.1, 0.15, 0.2)$,
 $\beta^{(4)} = (0, 0, 0.15, 0.2, 0.25)$,
 $\beta^{(5)} = (0, 0, 0.2, 0.25, 0.3)$.
-That is, all treatment effects are 0 for outcome 1, and for the remaining outcomes two effects are 0 and three are non-zero.
+That is, all treatment effects are 0 for outcome 1, and for other outcomes three effects are non-zero.
 In the multiverse with $L=20$ outcomes, we used the same $(\beta^{(1)},\ldots,\beta^{(5)})$ for outcomes 1-5, and again the same coefficients for outcomes 6-10, 11-15, and 16-20. 
 
-We only considered the two e-variables that exhibited the highest power in Section \ref{ssec:simstudy_evalues}, namely the mixture $E^{c1}$ and inverse root $E^{c2}$ calibrated e-variables, combined with the closed e-BH procecure. We also considered BY-adjusted p-values.
+We considered the mixture $E^{c1}$ and inverse root $E^{c2}$ calibrated e-variables, which exhibited highest power in Section \ref{ssec:simstudy_evalues}, combined with the closed e-BH procedure. We also considered BY-adjusted p-values.
 
 For each $n$ and $L$ combination we simulated 1,000 independent datasets, and we report averaged results.
 Both $E^{c1}$ and $E^{c2}$ had a very similar statistical power (Figure \ref{fig:sim_multiverse_power}).
-The power of BY-adjusted p-values was also similar, albeit slightly higher in the smaller universe with $L=5$ outcomes and $n=1,000$, and slightly lower in the larger multiverse with $L=20$ and $n=10,000$.
-This is in line with our discussion in Section \ref{ssec:fdr_control}, where e-values may be slightly more powerful than BY adjustments when testing many hypotheses.
-$E^{c1}$ exhibited a larger mean log-evidence than $E^{c2}$ when truly $\beta_i^{(l)} \neq 0$, similar to our findings in Section \ref{ssec:simstudy_evalues}.
-That is, while $\mathbb E [\ln E^{c1}]$ tended to be higher than $\mathbb E[ \ln E^{c2}]$, the difference was mostly in situations where both were fairly high, and therefore had a negligible effects on the statistical power at a 0.05 FDR cutoff.
+The power of BY-adjusted p-values was also similar, albeit slightly higher in the universe with $L=5$ outcomes and $n=1,000$, and slightly lower for $L=20$ and $n=10,000$.
+This agrees with our discussion in Section \ref{ssec:fdr_control}, where e-values may be slightly more powerful than BY when testing many hypotheses.
+%$E^{c1}$ exhibited a larger mean log-evidence than $E^{c2}$ when truly $\beta_i^{(l)} \neq 0$, similar to Section \ref{ssec:simstudy_evalues}.
+Figure \ref{fig:sim_multiverse_logevid} shows that $\mathbb E [\ln E^{c1}]$ was higher than $\mathbb E[ \ln E^{c2}]$ (similar to Section \ref{ssec:simstudy_evalues}), the difference was mostly in situations where both were large, and therefore this had a negligible effect on the statistical power at a 0.05 FDR cutoff.
 
 Purely in terms of FDR control, in these simulations there are essentially no benefits in using e-variables over BY-adjusted p-values.
 In such settings, the main interest of e-variables may be in easily combining evidence across hypotheses, and across independent datasets, as illustrated in Section \ref{ssec:teenager_combining}.
@@ -709,14 +711,14 @@ In such settings, the main interest of e-variables may be in easily combining ev
 \toprule
   & Outcome reported & Complete observations \\
 \midrule
- Depressed (adolescent) & 11200 & 8351 \\ 
- Low self-esteem (adolescent) & 11165 & 8311 \\ 
- High total difficulties (parent) & 11471 & 8238 \\ 
- High emotional problems (parent) & 11486 & 8240 \\ 
- High conduct problems (parent) & 11488 & 8243 \\ 
- High hyperactivity/inattention (parent) & 11481 & 8243 \\ 
- High peer problems (parent) & 11491 & 8244 \\ 
- Low pro-sociality (parent) & 11489 & 8243 \\
+ Depressed (adolescent)                  & 11,200 & 8,351 \\ 
+ Low self-esteem (adolescent)            & 11,165 & 8,311 \\ 
+ High total difficulties (parent)        & 11,471 & 8,238 \\ 
+ High emotional problems (parent)        & 11,486 & 8,240 \\ 
+ High conduct problems (parent)          & 11,488 & 8,243 \\ 
+ High hyperactivity/inattention (parent) & 11,481 & 8,243 \\ 
+ High peer problems (parent)             & 11,491 & 8,244 \\ 
+ Low pro-sociality (parent)              & 11,489 & 8,243 \\
 \botrule
 \end{tabular}
 \caption{\color{blue} Number of observations and of complete observations (no missings in the treatments nor in the controls) for each outcome in the MCS dataset \color{black}}
@@ -744,7 +746,7 @@ In such settings, the main interest of e-variables may be in easily combining ev
 \end{figure}
 
 \begin{table}[ht]
-\caption{MCS Data. Rejected hypothesis by the refined e-BH procedure using mixture calibrated e-variables $E^{c1}$ (top 4 rows) or by BY p-value adjustment (top 7 rows) with FDR level 0.05, estimated odds ratio and 95\% e-confidence intervals}\label{tab:mcs_evalues}%
+\caption{MCS Data. Rejected hypothesis by the closed e-BH procedure using mixture calibrated e-variables $E^{c1}$ (top 4 rows) or by BY p-value adjustment (top 7 rows) with FDR level 0.05, estimated odds ratio and 95\% e-confidence intervals}\label{tab:mcs_evalues}%
 \begin{tabular}{@{}llccccc@{}}
 \toprule
 
@@ -754,7 +756,7 @@ Low self-esteem     &  internet        & 4.20 &(1.72,10.39) & 37,790& \color{blu
 Depressive symptoms & social media     & 3.02 &(1.37,6.68)  & 1,851 & \color{blue} 2.92 $\times 10^{-4}$ \\
 High peer problems  & internet         & 2.14 &(1.21,3.79)  & 757   & \color{blue} 5.68 $\times 10^{-4}$ \\ 
 Depressive symptoms &  internet        & 2.81 &(1.27,6.32)  & 396   & \color{blue} 9.38 $\times 10^{-4}$ \\
-Low pro-sociality   & electronic games & 2.08 & (1.07,4.07) &  52.6 & \color{blue} 0.001  \\
+Low pro-sociality   & electronic games & 2.08 & (1.07,4.07) &  52.6 & \color{blue} 0.010  \\
 Total difficulties  & electronic games & 1.85 & (1.04,3.31) &  36.9 & \color{blue} 0.013 \\
 Low self-esteem     & social media     & 2.34 & (0.97,5.68) &  15.7 & \color{blue} 0.036 \\
 \botrule
@@ -762,16 +764,17 @@ Low self-esteem     & social media     & 2.34 & (0.97,5.68) &  15.7 & \color{blu
 \end{table}
 
 \color{black}
-We apply our multiverse framework to study the association between technology and teenager mental well-being in the 2015 survey of the Millennium Cohort Study (MCS) \color{blue} in Section \ref{ssec:teenager_multiplicity}. \color{black} The MCS is a socio-economic and health survey tracking a representative sample of children born in the UK around year 2000 throughout their life. The sample size is $n = 11,884$ teenagers, \color{blue} with $>8,000$ complete observations (Table \ref{tab:missings}), \color{black} and features several outcome measures of mental well-being, $p_x=5$ treatments measuring the use of various technologies, and $p_z=14$ control covariates.
+We apply our framework to study the association between technology and teenager mental well-being in the 2015 survey of the Millennium Cohort Study (MCS) \color{blue} in Section \ref{ssec:teenager_multiplicity}. \color{black} The MCS is a %socio-economic and health 
+survey tracking a representative sample of children born in the UK around year 2000 through their life. The sample size is $n = 11,884$ teenagers, \color{blue} with $>8,000$ complete observations (Table \ref{tab:missings}), \color{black} and features several outcome measures of mental well-being, $p_x=5$ treatments measuring the use of various technologies, and $p_z=14$ controls.
 Using SCA, \cite{orben:2019} concluded that the association between technology and teenager well-being was not practically relevant. %To assess significance of effects across outcomes and treatments, 
 %These authors used Specification Curve Analysis~\cite{simonsohn:2020}, which as discussed in Section~\ref{sec:intro} has serious shortcomings when used for proper statistical inference. 
 \color{blue}
-Here, we estimate and obtain e-values for the association between each (outcome, treatment) combination
+Here, we assess the association between each (outcome, treatment) combination
 and we use the closed e-BH procedure to control the FDR,
 obtaining opposite conclusions to \cite{orben:2019}.
 
 In Section \ref{ssec:teenager_combining} we illustrate how to use e-values to easily combine evidence across hypotheses and across datasets.
-First, we obtain the overall evidence that each treatment is associated with any outcome, based on the MCS data.
+First, we obtain the overall evidence that each treatment is associated with at least one outcome, based on the MCS data.
 Second, we combine the evidence from the MCS study with that provided by the independent Monitoring the Future (MtF) study
 \citep{mtfstudy:2025}, which was analyzed by \cite{twenge:2018}.
 \color{black}
@@ -782,38 +785,40 @@ Second, we combine the evidence from the MCS study with that provided by the ind
 
 
 We consider $L=8$ outcomes: self-assessed depressive symptoms (Mood and Feelings Questionnaire) and self-esteem (Rosenberg scale), as well as parent-assessed total difficulties, emotional problems, conduct problems, hyperactivity/inattention, peer problems and pro-sociality (all Strengths and Difficulties Questionnaire). There are $p_x=5$ treatments: time spent watching TV, playing video games, using the internet, using social media, and owning a personal computer. 
-In all regressions, we include $p_z=14$ control covariates: gender, age, BMI, (self-reported) educational motivation, mother’s ethnicity, 
+We include $p_z=14$ controls: gender, age, BMI, (self-reported) educational motivation, mother’s ethnicity, 
 (self-reported) closeness to parents, presence of natural father, time spent with primary
 caretaker (PC), PC’s word activity score, PC’s employment status, own longstanding
 illness, PC’s psychological distress, number of siblings and household income.
 
-The data were prepared as described in~\cite{semken:2022}. In particular, all treatment variables but TV usage were treated as
+The data were prepared as described in~\cite{semken:2022}. All treatment variables but TV usage were treated as
 continuous variables, normalized such that 0 means “no usage” and 1 means maximum
-reportable usage. TV usage was discretized into low, medium and high usage because its association with most outcomes was not linear (although it was monotone). The outcome variables are binary and were obtained by binning originally continuous data with validated cutoffs for abnormal behavior. See \cite{semken:2022} (Section S4) for further details on data pre-processing.
-\color{blue} Table \ref{tab:missings} reports the number of individuals reporting the outcomes and that of complete observations, with no missings on the treatments nor in the controls. These missings were mostly due to control covariates, with 3,446 individuals not reporting at least one control, and only 376 failing to report a treatment. Our analysis is based on these complete observations, and therefore our findings should be interpreted as being conditional on this population. We remark that one could consider several strategies to handle the missing data and view them as a data analytic choice within the multiverse analysis. While interesting, such comparisons are beyond are scope.  \color{black}
+reportable usage. TV usage was discretized into low, medium and high because its association with most outcomes was not linear (although it was monotone). The outcomes are binary and were obtained by binning originally continuous data with validated cutoffs for abnormal behavior (\cite{semken:2022}, Section S4). % for further details on data pre-processing.
+\color{blue} Table \ref{tab:missings} reports the number of individuals reporting the outcomes and that of complete observations, with no missings on the treatments nor in the controls. These missings were mostly due to control covariates, with 3,446 individuals not reporting at least one control, and only 376 failing to report a treatment. Our analysis uses the complete observations, hence our findings should be interpreted as being conditional on this population. One could consider several strategies to handle the missings and view them as a data analytic choice within the multiverse, but this is beyond our scope.  \color{black}
 
-Figure~\ref{fig:exp.mcs} shows the estimated treatment effects when fitting a logistic regression on each outcome,
+Figure~\ref{fig:exp.mcs} shows the estimated treatment effects from logistic regressions on each outcome,
 and Table~\ref{tab:mcs_evalues} those with the most significant e-values.
 The intervals in the figure are 95\% e-confidence intervals based on e-variable $E^{c1}$, that is, the null treatment effect values for which $E^{c1}<1/0.05$~\cite{ramdas:2025}. In other words, an e-confidence interval for $\beta_j^{(l)}$ is the set of values $b$ such that the null hypothesis $\beta_j^{(l)}=b$ is not rejected at a 0.05 level. %, akin to standard confidence intervals obtained from P-value inversion. 
-Table \ref{tab:mcs_evalues} shows that the e-values flag 6 statistically significant treatment-outcome associations, indicated by e-values $\geq 20$. In contrast, standard likelihood ratio p-values and a 5\% cutoff lead to 12 significant findings. 
+Table \ref{tab:mcs_evalues} shows that the e-values flag 6 statistically significant treatment-outcome associations, indicated by e-values $\geq 20$. In contrast, standard likelihood ratio test p-values and a 5\% cutoff lead to 12 significant findings. 
 %A total of 7 treatments appear significant based on e-confidence intervals. A more liberal approach considering standard likelihood ratio p-values and a 5\% cutoff leads to 12 significant findings. 
-These e-values and p-values do not however account for multiple hypotheses being tested.
+These e-values and p-values do not account for multiple hypothesis testing.
 
-Applying the closed e-BH procedure (Section \ref{ssec:fdr_control}) to control the FDR $\leq 0.05$ gave four significant findings, show in the top four rows in Table \ref{tab:mcs_evalues}. \color{blue} BY-adjusted P-values led to 7 significant findings, also shown in Table \ref{tab:mcs_evalues}, suggesting that this procedure was more powerful in this dataset. \color{black}
+Applying the closed e-BH procedure (Section \ref{ssec:fdr_control}) to control the FDR $\leq 0.05$ gave 4 significant findings (top four rows in Table \ref{tab:mcs_evalues}).
+The inverse root e-variable gave the same 4 findings, albeit with smaller e-values. Alternative, less powerful, choices of e-variables in Section~\ref{ssec:define_evariables} (universal mixture, soft-rank) led to no rejections after the closed e-BH adjustment. 
+\color{blue} BY yielded more rejections (7 vs. 4), consistent with our simulation results for moderately sized multiverses (also shown in Table \ref{tab:mcs_evalues}). \color{black}
 %In particular, we used the mixture calibrator e-variable $E^{c1}$ in \eqref{eq:calibrator1}, as it exhibited the largest power in our simulations. 
 %Before doings so, there were six hypotheses for which $1/E^{c1} > 20$. %, a thresholding which controls the individual type I error for each hypothesis at the 0.05 level.
 %Table~\ref{tab:mcs_evalues} reports the subset of these that were rejected by the closed e-BH procedure, when controlling the FDR $\leq 0.05$. 
-Using the inverse root e-variable lead to the same conclusions and mixture e-variables shown in Table \ref{tab:mcs_evalues}, albeit with smaller e-values. Alternative, less powerful, choices of e-variables in Section~\ref{ssec:define_evariables} (universal mixture, soft-rank) led to no rejection in this dataset after the closed e-BH adjustment. 
 
 
-Our results find a significant association between technology and teenager well-being, contrary to the original study in~\cite{orben:2019}. Specifically, a strong internet usage was found to be significantly associated with low self-esteem and depressive symptoms as self-assessed by the teenagers, and high peer problems as assessed by their parents.
-High social media usage was also found to be significantly associated with self-assessed depressive symptoms.
+
+Our results find a significant association between technology and teenager well-being, contrary to the original study in~\cite{orben:2019}. Specifically, a high internet usage was significantly associated with low self-esteem and depressive symptoms as self-assessed by the teenagers, and high parent-assessed peer problems.
+High social media use was also significantly associated with self-assessed depressive symptoms.
 We remark that the odds-ratio for these associations were in the range $[2,4]$, 
 %\paul{is that large?} \david{they're certainly not negligible, it means that the odds of something bad happening are somewhere between 2 and 4 times higher. An OR of 1.5 is already relevant, typically.}
 that is these findings are not only statistically significant but also practically relevant.
-\color{blue} The main reason why our findings differ from the original study in \cite{orben:2019} is that the latter used SCA to estimate a median treatment effect across all outcomes and treatments (as well as also across all possible control covariate configurations). As shown in Figure \ref{fig:exp.mcs} there is significant heterogeneity in these effects. For example, the point estimate for the association between high TV usage and most outcomes was negative, %(suggesting that TV usage might be associated with lower chances of poor mental well-being), 
-whereas for social media and internet use the estimates were positive for self-assessed outcomes like depression and low self-steem and negative for parent-assessed outcomes like high peer problems and low pro-sociality. The median of these heterogeneous effects is close to 0, which led \cite{orben:2019} to conclude that the association between mental well-being and technology use was too small to warrant policy change. We argue that in the presence of strong treatment effect heterogeneity, summaries such as the median can mask the presence of important individual treatment effects.
-We remark that there are observational studies \cite{valkenburg:2022}, randomized controlled trials \cite{allcott:2020,allcott:2022} and natural experiments \cite{braghieri:2022} indicating that there is a negative association between social media and self-reported mental well-being, aligning with our findings.
+\color{blue} The main reason why our findings differ from \cite{orben:2019} is that the latter used SCA to estimate a median treatment effect across all outcomes and treatments (and across all control covariate configurations). Figure \ref{fig:exp.mcs} shows that there is significant heterogeneity in these effects. The point estimate for the association between TV and most outcomes was negative, %(suggesting that TV usage might be associated with lower chances of poor mental well-being), 
+whereas for social media and internet use the estimates were positive for self-assessed outcomes like depression and low self-esteem and negative for parent-assessed outcomes like high peer problems and low pro-sociality. The median of these heterogeneous effects is close to 0, which led \cite{orben:2019} to conclude that the association was too small to warrant policy change. We argue that in the presence of strong treatment effect heterogeneity, summaries such as the median can mask the presence of important individual treatment effects.
+In fact, there are observational studies \cite{valkenburg:2022}, randomized controlled trials \cite{allcott:2020,allcott:2022} and natural experiments \cite{braghieri:2022} suggesting that there is a negative association between social media and mental well-being, aligning with our findings.
 \color{black}
 
 
@@ -828,7 +833,7 @@ We remark that there are observational studies \cite{valkenburg:2022}, randomize
 \label{tab:mcs_overalltest}%
 \begin{tabular}{@{}lllc@{}}
 \toprule
-Dataset & Outcome &  Treatment    &     evalue \\
+Dataset & Outcome &  Treatment    &     e-value \\
 \midrule
 MCS  & All 8 MCS outcomes & Internet  &  4869.0  \\ 
 MCS  & All 8 MCS outcomes & Social media    &   236.0  \\ 
@@ -842,20 +847,18 @@ MCS + MTF & Depressed (adolescent) & TV &         101,186        \\
 \end{table}
 
 
-To illustrate that e-variables allow combining evidence across multiple tests in a simple and intuitive manner, we perform two analyses.
-The first analysis is reported in rows 1-5 of Table \ref{tab:mcs_overalltest}. For each treatment, it shows an e-variable that provides evidence against the global null hypothesis that the treatment has no effect on any of the outcomes in the MCS study. This e-variable is obtained as the average of the e-variables across the 8 outcomes. Table \ref{tab:mcs_overalltest} shows that there is strong evidence that internet and social media use have an effect, whereas for electronic games there is moderate evidence and for TV and computer usage there is little evidence.
-We emphasize that one could also use p-values to test these global null hypotheses. For example, Bonferroni-corrected p-values also control the type I error under the global null and under arbitrary dependences between the hypotheses. In the MCS data, the Bonferroni correction obtains statistically significant evidence (at the 0.05 level) for internet, social media and electronic games, providing a similar message to that in Table \ref{tab:mcs_overalltest}. 
-Hence, in this example the main appeal for e-value aggregation is the interpretability of the provided overall measures of evidence, rather than on statistical power.
+To illustrate that e-variables allow combining evidence in a simple and intuitive manner, we perform two analyses.
+The first analysis is reported in rows 1-5 of Table \ref{tab:mcs_overalltest}. For each treatment, it shows an e-variable that provides evidence against the global null hypothesis that the treatment has no effect on any of the outcomes in the MCS study. This e-variable is obtained as the average of the e-variables across the 8 outcomes. There is strong evidence that internet and social media use have an effect, for electronic games there is moderate evidence and for TV and computer use there is little evidence.
+One could also use Bonferroni-corrected p-values to test these global null hypotheses, controlling type I errors under arbitrary dependences between the hypotheses. The Bonferroni correction obtains statistically significant evidence (at the 0.05 level) for internet, social media and electronic games, providing a similar message to that in Table \ref{tab:mcs_overalltest}. 
+Here, e-value aggregation is mainly appealing for the interpretability of the overall measure of evidence, rather than for its statistical power.
 
-The second analysis is shown in the last 2 rows of Table \ref{tab:mcs_overalltest}. It illustrates that, after seeing the MCS data one can obtain further evidence by gathering more data, and easily aggregate that evidence with the e-values in Table \ref{tab:mcs_evalues}, while still controlling type I error for each individual hypotheses. Specifically, \cite{twenge:2018} used the MtF data to study the association between depression (outcome) and social media and TV (treatments) controlling for gender, race, socio-economic status, grade and place of residence. Since MCS and MtF are independent studies conducted in different countries, we may obtain a combined e-value for each outcome-treatment pair present in both datasets as the product of the e-values in the MCS study (Table \ref{tab:mcs_evalues}) and that in the MtF study. 
+The second analysis is shown in the last 2 rows of Table \ref{tab:mcs_overalltest}. It illustrates that, after seeing the MCS data one can obtain further evidence by gathering more data, and easily aggregate that evidence, while controlling type I errors for each individual hypothesis. Specifically, \cite{twenge:2018} used the MtF data to study the association between depression (outcome) and social media and TV (treatments) controlling for gender, race, socio-economic status, grade and place of residence. Since MCS and MtF are independent studies from different countries, we obtain a combined e-value for each outcome-treatment pair present in both datasets as the product of the e-values in the MCS study (Table \ref{tab:mcs_evalues}) and that in the MtF study. 
+The combined e-value is valid under the joint null that there is no association in the MCS study, conditional on the study controls, and that the same holds in the MtF study. That is, a large combined e-value provides evidence that at least one of the two associations exists in the corresponding target population. This does not imply that the association exists in both studies.
 
-The combined e-value is valid under the joint null hypothesis that there is no association in the MCS study, conditional on the study controls, and that the same holds in the MtF study. That is, a large combined e-value provides evidence that at least one of the two associations exists in the corresponding target population. This does not imply that the association exists in both studies.
-
-Table 2 in \cite{twenge:2018} reports a significant association between depression and social media and TV (p-values $6.69 \times 10^{-17}$ and $2.58 \times 10^{-8}$ respectively), 
-in an analysis with $n=77,487$ individuals.
+Table 2 in \cite{twenge:2018} reports a significant association between depression and social media and TV (p-values $6.69 \times 10^{-17}$ and $2.58 \times 10^{-8}$ respectively), using $n=77,487$ individuals.
 The corresponding mixture calibrator e-values are $1.08 \times 10^{13}$ for social media and $126,827$ for TV.
-Taking the product with the e-values obtained in the MCS data (1,851 and 0.798) gives aggregated e-values $1.99 \times 10^{16}$ for social media and 101,186 for TV.
-This example is interesting because the first MCS dataset did not provide significant evidence for TV and, after failing to reject that null hypothesis with a p-value, one cannot gather more data while controlling type I errors. In contrast, e-values control type I error in such sequential settings.
+Taking the product with the e-values from the MCS data (1,851 and 0.798) gives aggregated e-values $1.99 \times 10^{16}$ for social media and 101,186 for TV.
+Interestingly, the first MCS dataset did not provide significant evidence for TV and, after failing to reject that null hypothesis with a p-value, one cannot gather more data while controlling type I errors. E-values control type I error in such sequential settings.
 \color{black}
 
 
@@ -904,16 +907,17 @@ This example is interesting because the first MCS dataset did not provide signif
 \label{sec:discussion}
 
 
-Multiverse analysis is a useful tool to descriptively assess how the association between treatments and outcomes varies as one considers different treatments, outcomes, sub-populations of individuals, control covariates, or other analysis choices. When purely used in such a descriptive manner, it can help flag whether treatment-outcome associations are robust across analysis specifications or not.
-A more contentious issue is when a multiverse analysis is used for formal statistical inference. In such situations, one must be careful to assess properly defined statistical estimands and to properly account for possible treatment effect heterogeneity. In particular, we do not recommend reporting averaged treatment effect estimates across all analysis specifications, except for fairly rare circumstances where the treatment and specifications are effectively viewed as exchangeable.
-Instead, we recommend reporting treatment effects for all analysis specifications separately and accounting for the multiple comparisons being performed. This ensures statistical validity but has a cost in statistical power, which can be a practical issue when either the sample size of the treatment effect are relatively small.
-For example, in the teenager data a previous analysis had found that the average effect across all treatments and outcomes was practically irrelevant, whereas assessing each treatment-outcome association separately reveals strong and very practically-relevant associations.
+Multiverse analysis is a useful tool to descriptively assess the association between different treatments, outcomes for various sub-populations of individuals, control covariates, or other analysis choices, and flag whether treatment-outcome associations are robust across analysis specifications or not.
+A more contentious issue is when the multiverse is used for formal statistical inference. Then, one must be careful to assess properly defined statistical estimands and to account for possible treatment effect heterogeneity. In particular, we do not recommend reporting averaged treatment effects across all analysis specifications, except for specific settings where the treatment and specifications are viewed as exchangeable.
+Instead, we recommend reporting treatment effects for all analysis specifications separately and accounting for the multiple comparisons being performed. This ensures statistical validity but has a cost in statistical power, which can be a practical issue when either the sample size or the treatment effect are relatively small.
+For example, in the teenager data a previous analysis had found that the average effect across all treatments and outcomes was practically irrelevant, whereas assessing each treatment-outcome association separately reveals practically-relevant associations.
 
-\color{blue} We illustrated that e-values provide adequate FDR control which, combined with the possibility of aggregating evidence across multiple hypotheses or over time and multiple studies, may provide valuable flexibility for multiverse analyses. The latter point on flexibility may be the most relevant feature, given that BY p-value adjustment also provided FDR control at a somewhat higher power (except in large multiverses where many tests are performed). \color{black}
+\color{blue} We illustrated that e-values provide adequate FDR control which, combined with the possibility of aggregating evidence across multiple hypotheses or over time and multiple studies, may provide valuable flexibility for multiverse analyses. The latter point on flexibility may be the most relevant feature, given that BY adjustments also provided FDR control at a somewhat higher power (except in large multiverses where many tests are performed). \color{black}
 %A further statistical issue is that many false positive control methods make strong assumptions about the hypotheses being performed (e.g., independence or positive dependence across hypotheses, many tests being performed, etc.). E-values may be an appealing FDR control strategy in this setting because they relax these assumptions, in particular they remain valid regardless of the dependence structure across the statistical tests and of the number of hypotheses tested. 
-A concern however is that e-values can be conservative, having low statistical power to detect treatment effects when they truly exist. Our simulations show that this issue is much more marked for some e-values than for others, and these findings were confirmed in the teenager data. Mixture and inverse-root calibrated e-variables worked best in our experiments, whereas {\color{green}universal} mixture e-variables were extremely conservative, to the point of being practically useless unless $n$ or the treatment effects are extremely large. Permutation-based soft-rank e-variables were less powerful than mixture calibrated e-variables, particularly for small $n$, but they may be appealing in settings where the model is misspecified.
+The concern is that e-values can have low statistical power to detect treatment effects when they truly exist. Our simulations show that this issue is much more marked for some e-values than for others, and these findings were confirmed in the teenager data. Mixture and inverse root calibrated e-variables worked best in our experiments, whereas \color{blue} universal \color{black} mixture e-variables were extremely conservative. %, to the point of being practically useless unless $n$ or the treatment effects are extremely large. 
+Permutation-based soft-rank e-variables were less powerful than the calibrated e-variables, particularly for small $n$, but they may be appealing in settings where the model is misspecified.
 
-In conclusion, our results suggest that e-variables can be a useful complement to multiverse analyses, provided that one wishes to perform hypothesis tests. However, they also point to significant limitations in terms of statistical power. Hence, e-values should be viewed as a conservative procedure that is best suited for at least moderately large sample sizes and treatment effect sizes. We also remark that e-values are a recent framework and that there is active research in designing more powerful procedures, which could improve their properties when used within multiverse analyses.
+Our results suggest that e-variables can be a useful complement to multiverse analyses, provided that one wishes to perform hypothesis tests. However, they also point to significant limitations in statistical power. E-values are best suited for moderately large sample sizes and treatment effect sizes. We also remark that e-values are a recent framework and that there is active research in designing more powerful procedures, which could improve their properties when used within multiverse analyses.
 
 
 \backmatter
@@ -951,7 +955,7 @@ The data are available on the \href{https://github.com/paulrognonvael/multiverse
 The code is available on the \href{https://github.com/paulrognonvael/multiverse.evalues}{Github repository}
 (https://github.com/paulrognonvael/multiverse.evalues).
 
-\bmhead{Author's contribution statements}
+\bmhead{Authors' contribution statements}
 
 All authors contributed equally to this work.
 

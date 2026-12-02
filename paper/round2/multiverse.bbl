@@ -427,8 +427,8 @@ vol. \bseriesno{1}.
 \bibitem[\protect\citeauthoryear{Zellner}{1986}]{zellner:1986}
 \begin{bchapter}
 \bauthor{\bsnm{Zellner}, \binits{A.}}:
-\bctitle{On assessing prior distributions and bayesian regression analysis with
-  g-prior distributions}.
+\bctitle{On assessing prior distributions and {B}ayesian regression analysis
+  with g-prior distributions}.
 In: \bbtitle{Bayesian Inference and Decision Techniques: Essays in Honor of
   Bruno de Finetti}.
 \bpublisher{North-Holland/Elsevier},

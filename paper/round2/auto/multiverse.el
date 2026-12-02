@@ -1,10 +1,12 @@
+;; -*- lexical-binding: t; -*-
+
 (TeX-add-style-hook
  "multiverse"
  (lambda ()
    (TeX-add-to-alist 'LaTeX-provided-class-options
                      '(("sn-jnl" "pdflatex" "sn-mathphys-num")))
    (TeX-add-to-alist 'LaTeX-provided-package-options
-                     '(("appendix" "title")))
+                     '(("graphicx" "") ("multirow" "") ("amsmath" "") ("amssymb" "") ("amsfonts" "") ("amsthm" "") ("mathrsfs" "") ("appendix" "title") ("xcolor" "") ("textcomp" "") ("manyfoot" "") ("booktabs" "") ("algorithm" "") ("algorithmicx" "") ("algpseudocode" "") ("listings" "") ("hyperref" "")))
    (add-to-list 'LaTeX-verbatim-environments-local "lstlisting")
    (add-to-list 'LaTeX-verbatim-macros-with-braces-local "href")
    (add-to-list 'LaTeX-verbatim-macros-with-braces-local "hyperimage")
@@ -51,9 +53,7 @@
     "ssec:define_evariables"
     "eq:univ_evalue_mixture"
     "eq:uip"
-    "eq:lrt"
     "eq:calibrator1"
-    "eq:calibrator2"
     "ssec:fdr_control"
     "sec:simulation"
     "ssec:simstudy_evalues"
